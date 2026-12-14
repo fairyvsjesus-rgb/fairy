@@ -7,7 +7,865 @@
 :root {
   --bg: #F6F5FB;
   --surface: #FFFFFF;
+  --surface-2: #EFEDF8;<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>發莉 AI 動畫視覺風格百科</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #F6F5FB;
+  --surface: #FFFFFF;
   --surface-2: #EFEDF8;
+  --ink: #1D1B2E;
+  --ink-2: #575470;
+  --line: #DEDAEE;
+  --on-a: #FFFFFF;
+  --c-3d: #2F66E8;
+  --c-hand: #D9480F;
+  --c-anime: #D6336C;
+  --c-water: #0B7A75;
+  --c-clay: #B45309;
+  --c-chibi: #7048E8;
+  --c-ghibli: #2E8B57;
+  --c-pixar: #1D70B8;
+  --c-comic: #E03131;
+  --c-paper: #C27803;
+  --c-pixel: #5C7CFA;
+  --c-cyber: #9C36B5;
+  --font-ui: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-d: "Fredoka", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --a: var(--c-3d);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14121F; --surface: #1F1C30; --surface-2: #2A2640; --ink: #F1EFFA; --ink-2: #B4B0CE; --line: #38334F; --on-a: #14121F;
+    --c-3d: #7CA2FF; --c-hand: #FF9F6E; --c-anime: #FF8DB5; --c-water: #4FD6CB; --c-clay: #FFC24D; --c-chibi: #B197FC;
+    --c-ghibli: #69DB7C; --c-pixar: #74C0FC; --c-comic: #FF8787; --c-paper: #FFD43B; --c-pixel: #91A7FF; --c-cyber: #E599F7;
+    color-scheme: dark;
+  }
+}
+[data-s="3d"] { --a: var(--c-3d); }
+[data-s="hand"] { --a: var(--c-hand); }
+[data-s="anime"] { --a: var(--c-anime); }
+[data-s="water"] { --a: var(--c-water); }
+[data-s="clay"] { --a: var(--c-clay); }
+[data-s="chibi"] { --a: var(--c-chibi); }
+[data-s="ghibli"] { --a: var(--c-ghibli); }
+[data-s="pixar"] { --a: var(--c-pixar); }
+[data-s="comic"] { --a: var(--c-comic); }
+[data-s="paper"] { --a: var(--c-paper); }
+[data-s="pixel"] { --a: var(--c-pixel); }
+[data-s="cyber"] { --a: var(--c-cyber); }
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.7;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+img { max-width: 100%; }
+[hidden]:not([hidden=until-found i]) { display: none !important; }
+.wrap { max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--a); outline-offset: 3px; border-radius: 8px; }
+
+/* header */
+.top { display: flex; flex-direction: column; gap: 18px; }
+.dots { display: flex; gap: 7px; flex-wrap: wrap; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.dots i:nth-child(1) { background: var(--c-3d); }
+.dots i:nth-child(2) { background: var(--c-hand); }
+.dots i:nth-child(3) { background: var(--c-anime); }
+.dots i:nth-child(4) { background: var(--c-water); }
+.dots i:nth-child(5) { background: var(--c-clay); }
+.dots i:nth-child(6) { background: var(--c-chibi); }
+.dots i:nth-child(7) { background: var(--c-ghibli); }
+.dots i:nth-child(8) { background: var(--c-pixar); }
+.dots i:nth-child(9) { background: var(--c-comic); }
+.dots i:nth-child(10) { background: var(--c-paper); }
+.dots i:nth-child(11) { background: var(--c-pixel); }
+.dots i:nth-child(12) { background: var(--c-cyber); }
+
+h1 {
+  font-family: var(--font-d);
+  font-weight: 700;
+  font-size: clamp(2rem, 7.2vw, 3.6rem);
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+h1 .hl { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--c-anime) 38%, transparent) 62%); }
+.lead { margin: 0; color: var(--ink-2); max-width: 48em; text-wrap: pretty; }
+
+.subject {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.subject label { font-weight: 700; font-size: 0.95rem; }
+.subject .row { display: flex; gap: 10px; flex-wrap: wrap; }
+.subject input {
+  flex: 1 1 260px;
+  min-width: 0;
+  background: var(--surface-2);
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  padding: 11px 14px;
+}
+.subject input:focus { border-color: var(--a); outline: none; }
+.subject .hint { margin: 0; font-size: 0.85rem; color: var(--ink-2); }
+
+.btn {
+  background: var(--a);
+  color: var(--on-a);
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .15s ease, filter .15s ease;
+  white-space: nowrap;
+}
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn.ghost { background: var(--surface-2); color: var(--ink); }
+.btn.ghost:hover { background: var(--line); filter: none; }
+.btn.done { background: var(--c-water); color: var(--on-a); }
+
+/* cards: 12 種風格 6x2 排列 */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 640px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 980px) { .cards { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  padding: 14px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.card:hover { transform: translateY(-3px); border-color: var(--a); }
+.card.on { border-color: var(--a); background: color-mix(in srgb, var(--a) 14%, var(--surface)); }
+.card svg { width: 64px; height: 64px; }
+.card .nm { font-weight: 700; font-size: 0.98rem; line-height: 1.3; }
+.card .en { font-family: var(--font-d); font-size: 0.76rem; color: var(--ink-2); line-height: 1.3; }
+
+/* panel */
+.panel { background: var(--surface); border: 2px solid var(--line); border-radius: 26px; overflow: hidden; }
+.p-head {
+  background: color-mix(in srgb, var(--a) 16%, var(--surface));
+  padding: 22px 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.p-head svg { width: 92px; height: 92px; flex: none; }
+.p-head .t { min-width: 0; flex: 1 1 220px; }
+.p-head .en { font-family: var(--font-d); font-weight: 600; color: var(--a); letter-spacing: 0.04em; font-size: 0.95rem; }
+.p-head h2 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.25; }
+.p-head .tag { margin: 4px 0 0; color: var(--ink-2); }
+
+/* 示範圖展示區 */
+.stage { padding: 20px 20px 0; display: flex; flex-direction: column; gap: 12px; }
+@media (min-width: 880px) { .stage { padding: 28px 28px 0; } }
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--a) 55%, var(--line));
+  background: var(--surface-2);
+}
+.frame.drag { outline: 4px dashed var(--a); outline-offset: -8px; }
+.frame .art { position: absolute; inset: 0; }
+.art, .art svg, .art img { display: block; width: 100%; height: 100%; }
+.art img { object-fit: cover; }
+.badge {
+  position: absolute; left: 12px; top: 12px;
+  background: var(--a); color: var(--on-a);
+  font-weight: 700; font-size: 0.85rem;
+  padding: 3px 12px; border-radius: 999px;
+}
+.stage-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.cap { margin: 0; font-size: 0.95rem; min-width: 0; flex: 1 1 280px; text-wrap: pretty; }
+.stage-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.note { margin: 0; font-size: 0.85rem; color: var(--ink-2); text-wrap: pretty; }
+.cmp-t { margin: 6px 0 0; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+.cmp-t::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--a); display: block; flex: none; }
+.compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-bottom: 6px; }
+@media (min-width: 880px) { .compare { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.thumb {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 6px;
+  cursor: pointer;
+  display: flex; flex-direction: column; gap: 6px;
+  font-size: 0.82rem; font-weight: 700; text-align: center; line-height: 1.3;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.thumb .art { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; }
+.cell { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cell .thumb { flex: 1; }
+.mini {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mini:hover { border-color: var(--a); }
+.thumb:hover { border-color: var(--a); transform: translateY(-2px); }
+.thumb.on { border-color: var(--a); background: color-mix(in srgb, var(--a) 14%, var(--surface)); }
+
+.p-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 22px 20px 26px; }
+@media (min-width: 880px) { .p-body { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 36px; padding: 28px 28px 32px; } }
+.col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.sec h3 { margin: 0 0 8px; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+.sec h3::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--a); display: block; flex: none; }
+.sec p { margin: 0; text-wrap: pretty; }
+.traits { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.traits li { background: var(--surface-2); border-radius: 12px; padding: 9px 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span {
+  background: color-mix(in srgb, var(--a) 16%, var(--surface));
+  border: 1.5px solid color-mix(in srgb, var(--a) 45%, transparent);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.9rem;
+}
+.tip {
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--c-clay) 13%, var(--surface));
+  border: 1.5px dashed color-mix(in srgb, var(--c-clay) 55%, transparent);
+  font-size: 0.95rem;
+}
+.tip b { font-family: var(--font-d); }
+
+.pbox { border: 2px solid var(--line); border-radius: 18px; overflow: hidden; }
+.pbox .bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px 10px 16px;
+  background: color-mix(in srgb, var(--a) 12%, var(--surface-2));
+}
+.pbox .bar b { font-size: 1rem; }
+.pbox .bar .btn { padding: 7px 16px; font-size: 0.9rem; }
+.pbox .txt { padding: 14px 16px; font-size: 0.96rem; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.nav { display: flex; justify-content: space-between; gap: 10px; padding: 0 20px 24px; flex-wrap: wrap; }
+@media (min-width: 880px) { .nav { padding: 0 28px 28px; } }
+
+.foot { color: var(--ink-2); font-size: 0.85rem; text-align: center; margin: 0; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 20px);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  z-index: 20;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h1><span class="hl">發莉 AI</span> 動畫視覺風格百科</h1>
+    <p class="lead">十二種精選動畫視覺風格，每一種都附上特色介紹、圖片生成提示詞和影片生成提示詞。輸入你的主題，提示詞會自動換成你的內容，再一鍵複製到 ChatGPT 或任何 AI 圖片與影片工具。</p>
+    <div class="subject" id="subjectBox" data-s="3d">
+      <label for="subject">你的主題</label>
+      <div class="row">
+        <input id="subject" type="text" maxlength="80" autocomplete="off" value="一隻戴著小背包的狐狸，在森林裡找到發光的星星">
+        <button class="btn ghost" id="rand" type="button">隨機主題</button>
+      </div>
+      <p class="hint">提示詞裡的「主題」會跟著這一格即時更新。</p>
+    </div>
+  </header>
+
+  <nav class="cards" id="cards" aria-label="選擇動畫風格"></nav>
+
+  <section class="panel" id="panel" aria-live="polite">
+    <div class="p-head">
+      <div id="pIll"></div>
+      <div class="t">
+        <div class="en" id="pEn"></div>
+        <h2 id="pName"></h2>
+        <p class="tag" id="pTag"></p>
+      </div>
+    </div>
+    <section class="stage" id="stage" aria-label="示範圖片展示區">
+      <div class="frame" id="frame">
+        <div class="art" id="art"></div>
+        <span class="badge" id="badge"></span>
+      </div>
+      <div class="stage-bar">
+        <p class="cap" id="cap"></p>
+        <div class="stage-actions">
+          <button class="btn" type="button" id="upBtn">預覽本機圖片</button>
+          <input type="file" id="upFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+          <button class="btn ghost" type="button" id="upReset" hidden>還原示意圖</button>
+        </div>
+      </div>
+      <p class="note" id="upNote"></p>
+      <h3 class="cmp-t">同一主題，十二種風格並排比較</h3>
+      <div class="compare" id="compare"></div>
+    </section>
+    <div class="p-body">
+      <div class="col">
+        <div class="sec"><h3>特色介紹</h3><p id="pDesc"></p></div>
+        <div class="sec"><h3>畫面特徵</h3><ul class="traits" id="pTraits"></ul></div>
+        <div class="sec"><h3>常用關鍵詞</h3><div class="chips" id="pKw"></div></div>
+        <div class="sec"><h3>適合用途</h3><p id="pUses"></p></div>
+        <div class="tip"><b>小技巧 </b><span id="pTip"></span></div>
+      </div>
+      <div class="col">
+        <div class="pbox">
+          <div class="bar"><b>圖片生成提示詞</b><button class="btn" type="button" data-copy="img">一鍵複製</button></div>
+          <div class="txt" id="tImg"></div>
+        </div>
+        <div class="pbox">
+          <div class="bar"><b>影片生成提示詞</b><button class="btn" type="button" data-copy="vid">一鍵複製</button></div>
+          <div class="txt" id="tVid"></div>
+        </div>
+        <div class="actions"><button class="btn ghost" type="button" data-copy="both">複製圖片＋影片兩組提示詞</button></div>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn ghost" type="button" id="prev">上一個風格</button>
+      <button class="btn ghost" type="button" id="next">下一個風格</button>
+    </div>
+  </section>
+
+  <p class="foot">發莉 AI 動畫視覺風格百科 · 目前收錄 12 種風格</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var STYLES = [
+    {
+      id: "3d", name: "3D 動畫", en: "3D Animation",
+      tag: "立體、圓潤、有光影的電影質感",
+      desc: "以電腦建模、材質與打光呈現的立體動畫。角色有體積與重量，鏡頭可以自由環繞，光影與材質決定畫面的質感。",
+      traits: ["立體感強，有柔和的體積光與景深", "毛髮、布料、金屬等材質細膩", "鏡頭可推拉環繞，運動自由", "角色造型圓潤，親切好看"],
+      kw: ["全域光照", "次表面散射", "景深", "圓潤造型", "體積光", "高解析度渲染"],
+      uses: "品牌吉祥物、兒童動畫、產品展示動畫、遊戲過場。",
+      tip: "提示詞裡加入材質與光線，例如「柔軟毛絨」「溫暖逆光」，質感會明顯提升。",
+      img: "{主題}，電影級 3D 動畫風格，圓潤可愛的角色造型，柔和的次表面散射皮膚與毛髮質感，體積光與柔焦景深，溫暖的全域光照，豐富的材質細節，飽和而和諧的色彩，高解析度渲染，構圖明亮親切，16:9",
+      vid: "{主題}，3D 動畫短片，鏡頭從低角度緩慢推進後環繞主角，角色表情生動，動作帶有彈性與重量感，毛髮與衣料隨動作自然擺動，背景有輕微視差與飄動的光點，柔和體積光穿過場景，節奏輕快，時長 5 秒，24 fps，流暢連貫，角色外觀全程一致"
+    },
+    {
+      id: "ghibli", name: "吉卜力手繪風", en: "Ghibli Style",
+      tag: "藍天白雲與微風拂過草地的療癒感",
+      desc: "充滿自然氣息與懷舊溫度的手繪動畫風格。有著蓬鬆立體的積雨雲、隨風搖曳的綠草地與溫暖的陽光，角色生活感十足，像夏天的午後微風。",
+      traits: ["蓬鬆有層次的手繪水彩白雲與藍天", "綠意盎然、筆觸細膩的自然風景背景", "角色線條溫和、表情真摯富有生活感", "光影溫暖通透，帶有懷舊療癒氛圍"],
+      kw: ["吉卜力風格", "手繪水彩背景", "蓬鬆積雨雲", "夏日微風", "治癒系動畫", "懷舊膠片感"],
+      uses: "療癒系短片、旅遊美食插畫、童話故事影片、音樂配圖。",
+      tip: "加入「夏日積雨雲」「微風吹拂草地」「溫暖陽光穿透樹葉」，吉卜力氛圍立刻出來。",
+      img: "{主題}，吉卜力手繪動畫電影風格，溫暖治癒的氛圍，手繪水彩質感自然風景背景，藍天與蓬鬆立體的積雨雲，陽光穿透樹葉灑下斑駁光影，角色線條溫和真摯，充滿生活感與懷舊詩意，細膩的色彩層次，16:9",
+      vid: "{主題}，吉卜力風格手繪動畫短片，微風吹拂草地與主角的頭髮衣角，天空中蓬鬆的白雲緩緩飄動，陽光在葉片間閃爍，鏡頭平穩橫向推軌，畫面充滿寧靜與療癒的生活感，傳統賽璐珞與水彩背景結合，時長 5 秒，24 fps"
+    },
+    {
+      id: "pixar", name: "皮克斯 3D 風", en: "Pixar 3D Style",
+      tag: "情感豐沛、毛髮光影極細膩的好萊塢電影感",
+      desc: "結合極致寫實材質與誇張生動表演的頂級 3D 動畫風格。角色擁有大而富有靈魂的雙眼，每一根毛髮、布料纖維與環境光影都經過電影級渲染，情感張力極強。",
+      traits: ["角色眼神富有故事感與豐富微表情", "極度精細的毛髮、針織布料與皮膚質感", "戲劇性的電影打光與溫暖逆光輪廓", "誇張流暢的肢體動作與生動幽默感"],
+      kw: ["皮克斯風格", "電影級打光", "情感豐富眼神", "超精細毛髮材質", "迪士尼3D", "暖色逆光"],
+      uses: "故事短片、品牌溫馨廣告、繪本主角立體化、教學角色代言。",
+      tip: "強調「富有情感的眼神特寫」與「電影級暖色輪廓光」，會更有大銀幕故事感。",
+      img: "{主題}，皮克斯 3D 動畫電影風格，角色擁有大而富有靈魂的雙眼與生動微表情，超精細的毛髮與布料纖維質感，戲劇性的電影級打光與溫暖逆光輪廓，柔和的景深散景，豐富的環境細節，色彩溫暖飽滿，Octane 渲染質感，16:9",
+      vid: "{主題}，皮克斯電影級 3D 動畫短片，鏡頭緩慢推進聚焦主角生動的臉部微表情與眼神變化，動作流暢富有戲劇張力，光影隨角色移動產生細膩的次表面散射與毛髮擺動，電影感淺景深，溫暖感人的氛圍，時長 5 秒，24 fps"
+    },
+    {
+      id: "hand", name: "2D 手繪動畫", en: "Hand-drawn 2D",
+      tag: "線條有溫度的傳統手繪",
+      desc: "以手繪逐格完成的經典動畫。線條粗細有變化，動作帶有擠壓與拉伸的彈性，畫面保留紙張與筆觸的溫度，看起來像一張張畫出來的。",
+      traits: ["手繪線條帶輕微抖動", "賽璐珞平塗搭配簡單陰影", "動作誇張，有擠壓與拉伸", "背景常是手繪的水彩底圖"],
+      kw: ["鉛筆線稿", "賽璐珞", "逐格繪製", "紙張質感", "擠壓與拉伸", "輪廓線顫動"],
+      uses: "童書動畫、教學短片、復古風廣告、音樂 MV。",
+      tip: "想要更像手繪，可寫「輪廓線輕微顫動」，並避免「超寫實」「3D 渲染」這類詞。",
+      img: "{主題}，2D 手繪動畫風格，鉛筆線稿帶有手繪的粗細變化與微微抖動，平塗上色加簡單的賽璐珞陰影，紙張質感背景，場景為手繪筆觸，色彩明亮溫暖，經典傳統動畫畫面，清晰的輪廓線，16:9",
+      vid: "{主題}，傳統 2D 手繪動畫，逐格繪製的流暢動作，以二拍一的節奏呈現，輪廓線輕微顫動，誇張的擠壓與拉伸，背景為手繪水彩底圖緩慢橫向平移，鏡頭穩定，時長 5 秒，12 fps 的手作感"
+    },
+    {
+      id: "anime", name: "日系動畫", en: "Japanese Anime",
+      tag: "大眼睛、光影閃閃的日系氛圍",
+      desc: "乾淨的線條搭配大而明亮的眼睛，天空、雲層、光斑與花瓣等背景細節豐富。常用速度線、閃光與特寫表現情緒，畫面有強烈的電影感。",
+      traits: ["眼睛大而有神，高光細緻", "賽璐璐上色，兩階陰影", "雲、光線、花瓣等氛圍細節多", "速度線與特寫強化情緒"],
+      kw: ["賽璐璐上色", "眼神高光", "速度線", "櫻花光斑", "電影感構圖", "動畫截圖"],
+      uses: "角色設定圖、音樂 MV、社群短影片、遊戲宣傳。",
+      tip: "指定時間與天氣，例如「黃昏」「雨後」「櫻花季」，日系氣氛會更到位。",
+      img: "{主題}，日系動畫風格，乾淨俐落的線條，大而明亮的眼睛與細緻高光，賽璐璐上色與兩階陰影，天空雲層與光線細節豐富的背景，柔和的粉彩與高飽和對比，櫻花或光斑點綴，電影感構圖，高品質動畫截圖，16:9",
+      vid: "{主題}，日系動畫短片，風吹動頭髮與衣角，鏡頭先固定後快速拉近，加入速度線與閃光特效，櫻花花瓣飄過畫面，眼神特寫與高光閃動，背景雲層緩慢流動，配合抒情配樂的節奏，時長 5 秒，24 fps，二拍一動作"
+    },
+    {
+      id: "water", name: "水彩動畫", en: "Watercolor Animation",
+      tag: "顏料暈開的柔和繪本感",
+      desc: "色彩像顏料在濕紙上慢慢暈開，帶有透明疊色、留白與水彩紙的顆粒。整體柔和安靜，像繪本一頁頁翻動。",
+      traits: ["濕染暈開的柔邊與透明疊色", "保留留白，畫面通透", "可見水彩紙紋理與顆粒", "色調淡雅，節奏舒緩"],
+      kw: ["濕染暈開", "透明疊色", "留白", "紙張顆粒", "粉彩色調", "邊緣淡出"],
+      uses: "繪本、療癒短片、旅行紀錄、品牌形象影片。",
+      tip: "多寫「留白」「邊緣淡出」，並避免要求硬邊的銳利輪廓。",
+      img: "{主題}，水彩動畫風格，濕染暈開的色彩邊緣，透明疊色與留白，可見的水彩紙紋理與顆粒，柔和的鉛筆底稿，淡雅的粉彩色調，顏料自然暈散與飛濺的痕跡，繪本插畫般的溫柔氛圍，邊緣自然淡出，16:9",
+      vid: "{主題}，水彩動畫短片，色彩像顏料在濕紙上緩緩暈開，筆觸逐步畫出場景，畫面邊緣的水彩不斷流動，紙張紋理固定不動，角色動作輕柔緩慢，淡入淡出的轉場，如繪本翻頁，時長 5 秒，柔和平靜的節奏"
+    },
+    {
+      id: "clay", name: "黏土動畫", en: "Clay Animation",
+      tag: "有指紋的手作定格感",
+      desc: "用黏土捏出角色與微縮場景，再逐格拍攝。表面留有指紋與凹痕，動作帶一點跳動與不完美，那份手作感正是魅力所在。",
+      traits: ["指紋與凹痕讓表面有手感", "霧面黏土，色彩飽和", "微縮場景搭配微距淺景深", "定格動作略帶跳動"],
+      kw: ["黏土質感", "指紋痕跡", "定格動畫", "微縮場景", "微距攝影", "淺景深"],
+      uses: "兒童節目、食品廣告、節慶短片、教學動畫。",
+      tip: "加上「微距攝影」「淺景深」，畫面會像真的拍攝微縮模型。",
+      img: "{主題}，黏土動畫風格，手工捏製的角色，表面有指紋與細微的凹痕，霧面黏土質感，微縮模型般的場景布置，攝影棚柔光與淺景深，色彩飽和的彩色黏土，真實的微距攝影感，可愛而略帶不完美的造型，16:9",
+      vid: "{主題}，定格黏土動畫，逐格拍攝的手作感，動作略帶跳動與不完美，表面指紋在光線下微微變化，微縮場景中鏡頭緩慢推軌，角色眨眼與嘴型誇張可愛，攝影棚暖光，時長 5 秒，約 12 fps"
+    },
+    {
+      id: "chibi", name: "Q 版動畫", en: "Chibi Animation",
+      tag: "二頭身的軟萌糖果世界",
+      desc: "角色以二頭身呈現，頭大身小、眼睛圓滾滾，表情簡單又討喜。色彩像糖果一樣明亮，動作 Q 彈有節奏，很適合做成貼圖與吉祥物。",
+      traits: ["二頭身比例，頭大四肢短", "圓潤的等粗線條", "糖果色搭配腮紅", "動作 Q 彈，愛心星星特效多"],
+      kw: ["二頭身", "大圓眼", "糖果色", "貼紙描邊", "萌系", "Q 彈動作"],
+      uses: "LINE 貼圖、吉祥物、社群表情包、兒童內容。",
+      tip: "限定「二頭身」與「白色貼紙描邊」，角色比例會更穩定一致。",
+      img: "{主題}，Q 版動畫風格，二頭身比例，超大的頭與圓圓的大眼睛，短小的四肢，腮紅與簡單可愛的表情，粗細均勻的圓潤線條，明亮糖果色，貼紙般的白色描邊，乾淨的淺色背景，萌系插畫，16:9",
+      vid: "{主題}，Q 版動畫短片，角色蹦蹦跳跳，Q 彈的擠壓與拉伸動作，頭部大幅度左右搖晃，眼睛閃閃發光並冒出愛心與星星特效，背景色塊跟著節奏變化，輕快的節奏，可循環播放，時長 4 秒，24 fps"
+    },
+    {
+      id: "comic", name: "蜘蛛人美漫風", en: "Spider-Verse Comic",
+      tag: "網點、塗鴉與低幀率衝擊的潮流美漫",
+      desc: "融合美式漫畫印刷網點、街頭塗鴉線條與現代 3D 的潮流視覺。色彩大膽撞色，陰影處有明顯的半色調網點與色差偏移，動作充滿爆發力。",
+      traits: ["陰影與高光帶有復古漫畫網點（Halftone）", "高對比撞色與紅藍印刷色差偏移", "手繪排線陰影與動態漫畫擬聲特效", "低幀率抽幀感（拍二/拍三），動作俐落帥氣"],
+      kw: ["蜘蛛人新宇宙風格", "半色調網點", "色差偏移", "美漫塗鴉", "高對比撞色", "動態線條"],
+      uses: "潮流短影音、運動品牌宣傳、青少年教學簡報、酷炫片頭。",
+      tip: "加入「半色調網點」「色差偏移」「動態漫畫線條」，畫面張力會瞬間拉滿。",
+      img: "{主題}，蜘蛛人新宇宙美漫動畫風格，融合 3D 立體感與 2D 手繪漫畫線條，陰影處有明顯的半色調網點（Halftone dots），紅藍印刷色差偏移效果，大膽的高對比撞色，手繪排線與街頭塗鴉筆觸，極具動感的廣角鏡頭構圖，16:9",
+      vid: "{主題}，蜘蛛人新宇宙風格潮流動畫短片，採用帥氣的低幀率抽幀動作（12 fps 節奏），鏡頭快速推近並伴隨漫畫速度線與半色調網點閃爍，邊緣帶有輕微色差偏移特效，充滿街頭潮流感與爆發力，時長 5 秒"
+    },
+    {
+      id: "paper", name: "剪紙繪本風", en: "Papercraft & Cutout",
+      tag: "多層彩色卡紙堆疊出的立體童書劇場",
+      desc: "像把彩色美術紙一張張剪下後前後疊放而成的立體場景。每層紙張都有細微纖維紋理與真實投影，溫暖又充滿手作工藝的精緻感。",
+      traits: ["多層次前景、中景、背景的紙雕景深", "清晰可見水彩紙與美術卡紙的纖維紋理", "紙張邊緣有真實柔和的立體投射陰影", "色彩溫暖和諧，如立體童話故事書"],
+      kw: ["多層剪紙藝術", "立體書風格", "紙張纖維紋理", "柔和投影", "手工拼貼", "微型劇場"],
+      uses: "兒童故事書、節慶賀卡動畫、教育說故事影片、文創品牌介紹。",
+      tip: "強調「多層彩色卡紙堆疊」與「真實紙張投射陰影」，立體層次感會非常逼真。",
+      img: "{主題}，立體剪紙繪本動畫風格，由多層彩色美術卡紙剪裁堆疊而成，清晰可見紙張纖維與手作質感，層與層之間有真實柔和的投射陰影，溫暖的微型舞台打光，前景與背景層次分明，充滿童趣與工藝精緻感，16:9",
+      vid: "{主題}，剪紙立體書動畫短片，多層彩色卡紙場景如舞台布景般前後視差移動，角色像精緻的紙偶般輕快擺動，紙張邊緣的柔和陰影隨暖光微微變化，呈現手作定格動畫的溫馨質感，時長 5 秒，流暢可愛"
+    },
+    {
+      id: "pixel", name: "像素復古風", en: "Pixel Art",
+      tag: "16-bit 經典掌上遊戲機的懷舊點陣世界",
+      desc: "由一格格清晰正方形色塊拼組而成的復古遊戲畫面。有限的調色盤讓色彩格外純粹可愛，充滿 90 年代電玩遊戲的童年回憶。",
+      traits: ["清晰銳利的像素點陣顆粒，無模糊抗鋸齒", "經典 16-bit 遊戲機的明亮懷舊調色盤", "精緻的點陣光影抖動（Dithering）細節", "角色造型可愛精煉，充滿遊戲互動感"],
+      kw: ["16-bit 像素藝術", "復古電玩風", "點陣圖", "清晰像素格", "懷舊遊戲畫面", "等距視角"],
+      uses: "遊戲化教學網頁、趣味小遊戲、復古風片頭、科技主題簡報。",
+      tip: "加上「16-bit 復古遊戲截圖」與「清晰銳利的像素邊緣」，AI 就不會把它畫糊。",
+      img: "{主題}，精緻的 16-bit 像素藝術（Pixel Art）動畫風格，經典復古掌上遊戲機畫面，清晰銳利的正方形像素點陣顆粒，明亮和諧的懷舊調色盤，細膩的點陣光影過渡，可愛精煉的角色設計，充滿探索感的遊戲場景，16:9",
+      vid: "{主題}，16-bit 像素藝術動畫短片，角色在復古電玩世界裡以經典點陣循環動作輕快移動，背景雲朵與星光一格格閃爍跳動，鏡頭平穩橫向卷軸移動，充滿懷舊遊戲機的純真與趣味感，時長 4 秒，復古點陣節奏"
+    },
+    {
+      id: "cyber", name: "賽博龐克動畫", en: "Cyberpunk Anime",
+      tag: "霓虹雨夜與全息光影的未來科幻都市",
+      desc: "以未來高科技都市為舞台，結合霓虹粉紫、電光青藍的強烈色彩對比。潮濕地面倒映著招牌霓虹光，充滿神秘、前衛的科幻魅力。",
+      traits: ["電光青藍與霓虹桃紅的強烈冷暖對比", "雨夜潮濕地面與金屬表面的繽紛倒影", "全息投影介面、光軌與懸浮微粒特效", "電影級廣角鏡頭與戲劇性逆光剪影"],
+      kw: ["賽博龐克", "霓虹燈光", "雨夜倒影", "全息投影", "未來科幻都市", "青橙與紫紅色調"],
+      uses: "科技主題介紹、AI 創作展示、電子音樂 MV、前衛視覺海報。",
+      tip: "加入「雨後潮濕地面倒映霓虹燈」與「電光藍紫光暈」，科幻大片感立刻到位。",
+      img: "{主題}，賽博龐克日系科幻動畫風格，未來高科技都市背景，電光青藍與霓虹紫紅的強烈光影對比，雨後潮濕的地面倒映著繽紛霓虹招牌，空中飄浮著微光全息投影與數據光點，電影級廣角構圖與戲劇性逆光，極致細節，16:9",
+      vid: "{主題}，賽博龐克動畫短片，雨夜中霓虹燈光在潮濕地面閃爍倒映，全息投影符號在空中緩慢旋轉，細雨與光點飄過畫面，鏡頭緩慢推進並帶有電影級光暈效果，主角衣角隨風擺動，充滿前衛神秘的未來科幻感，時長 5 秒，24 fps"
+    }
+  ];
+
+  var ILL = {
+    "3d": '<svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,22 98,44 60,66 22,44" fill="var(--a)" fill-opacity=".5"/><polygon points="22,44 60,66 60,108 22,86" fill="var(--a)" fill-opacity=".85"/><polygon points="98,44 60,66 60,108 98,86" fill="var(--a)"/><polygon points="98,44 60,66 60,108 98,86" fill="var(--ink)" fill-opacity=".2"/><circle cx="96" cy="24" r="12" fill="var(--a)" fill-opacity=".8"/><circle cx="92" cy="20" r="4" fill="#fff" fill-opacity=".7"/></svg>',
+    "ghibli": '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="var(--a)" fill-opacity=".2"/><path d="M26 70 C20 56 34 44 48 48 C54 34 76 34 82 48 C96 46 104 60 94 72 Z" fill="#fff" stroke="var(--a)" stroke-width="3.5" stroke-linejoin="round"/><path d="M18 86 Q60 72 102 86 L96 98 Q60 88 24 98 Z" fill="var(--a)"/><circle cx="44" cy="34" r="6" fill="#FFD43B"/></svg>',
+    "pixar": '<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="98" rx="34" ry="8" fill="var(--a)" fill-opacity=".35"/><path d="M44 96 L58 64 L64 64 L76 96" fill="none" stroke="var(--a)" stroke-width="6" stroke-linecap="round"/><path d="M40 36 L76 24 L84 52 L48 62 Z" fill="var(--a)"/><circle cx="80" cy="38" r="10" fill="#FFF3BF" stroke="var(--a)" stroke-width="3"/></svg>',
+    "hand": '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 16 C86 14 106 34 104 60 C102 88 80 106 58 104 C32 102 14 82 16 58 C18 34 36 18 62 17" fill="none" stroke="var(--a)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 40 L67 55 L83 57 L71 68 L74 84 L60 76 L46 84 L49 68 L37 57 L53 55 Z" fill="var(--a)" fill-opacity=".35" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg>',
+    "anime": '<svg viewBox="0 0 120 120" aria-hidden="true"><line x1="8" y1="50" x2="26" y2="50" stroke="var(--a)" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><line x1="4" y1="64" x2="24" y2="64" stroke="var(--a)" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><line x1="10" y1="78" x2="26" y2="78" stroke="var(--a)" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><ellipse cx="64" cy="66" rx="38" ry="30" fill="var(--a)" fill-opacity=".22"/><circle cx="64" cy="66" r="24" fill="var(--a)"/><circle cx="64" cy="66" r="11" fill="var(--ink)"/><circle cx="56" cy="56" r="7" fill="#fff"/><circle cx="72" cy="74" r="3.5" fill="#fff"/><path d="M98 12 L102 24 L114 28 L102 32 L98 44 L94 32 L82 28 L94 24 Z" fill="var(--a)"/></svg>',
+    "water": '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="46" cy="52" r="30" fill="var(--c-anime)" fill-opacity=".38" stroke="var(--c-anime)" stroke-opacity=".5" stroke-width="1.5"/><circle cx="78" cy="56" r="28" fill="var(--c-chibi)" fill-opacity=".34" stroke="var(--c-chibi)" stroke-opacity=".5" stroke-width="1.5"/><circle cx="60" cy="80" r="26" fill="var(--a)" fill-opacity=".4" stroke="var(--a)" stroke-opacity=".6" stroke-width="1.5"/><path d="M92 92 C92 100 98 100 98 106 C98 112 86 112 86 106 C86 100 92 100 92 92 Z" fill="var(--a)" fill-opacity=".6"/></svg>',
+    "clay": '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 70 C14 50 30 24 56 26 C80 14 106 34 98 60 C108 84 84 104 60 98 C40 108 18 94 30 70 Z" fill="var(--a)"/><path d="M38 44 C44 38 54 38 58 44 M40 50 C45 45 52 45 55 49" fill="none" stroke="var(--ink)" stroke-opacity=".28" stroke-width="2.5" stroke-linecap="round"/><circle cx="52" cy="64" r="4.5" fill="var(--ink)"/><circle cx="76" cy="64" r="4.5" fill="var(--ink)"/><path d="M56 78 Q64 85 72 78" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="98" r="10" fill="var(--a)" fill-opacity=".7"/></svg>',
+    "chibi": '<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="44" y="92" width="32" height="20" rx="10" fill="var(--a)"/><circle cx="60" cy="52" r="38" fill="#FFD9B8" stroke="var(--ink)" stroke-width="3"/><path d="M22 50 C22 20 98 20 98 50 C84 36 40 36 22 50 Z" fill="var(--a)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><ellipse cx="45" cy="62" rx="5.5" ry="8" fill="var(--ink)"/><ellipse cx="75" cy="62" rx="5.5" ry="8" fill="var(--ink)"/><circle cx="43" cy="59" r="2.2" fill="#fff"/><circle cx="73" cy="59" r="2.2" fill="#fff"/><ellipse cx="33" cy="74" rx="6" ry="4" fill="var(--a)" fill-opacity=".5"/><ellipse cx="87" cy="74" rx="6" ry="4" fill="var(--a)" fill-opacity=".5"/><path d="M55 76 Q60 81 65 76" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/></svg>',
+    "comic": '<svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,12 72,36 98,28 84,52 108,66 82,76 92,102 66,88 54,110 46,84 20,94 34,70 12,56 38,46 28,20 52,34" fill="var(--a)" fill-opacity=".25" stroke="var(--a)" stroke-width="3.5" stroke-linejoin="round"/><circle cx="52" cy="58" r="4" fill="var(--a)"/><circle cx="68" cy="58" r="4" fill="var(--a)"/><circle cx="60" cy="70" r="4" fill="var(--a)"/></svg>',
+    "paper": '<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="20" y="34" width="66" height="66" rx="10" fill="var(--a)" fill-opacity=".35" transform="rotate(-8 53 67)"/><rect x="30" y="26" width="66" height="66" rx="10" fill="var(--a)" fill-opacity=".65" transform="rotate(4 63 59)"/><rect x="36" y="22" width="66" height="66" rx="10" fill="var(--a)"/><circle cx="69" cy="55" r="14" fill="#fff" fill-opacity=".85"/></svg>',
+    "pixel": '<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="36" y="24" width="16" height="16" fill="var(--a)"/><rect x="68" y="24" width="16" height="16" fill="var(--a)"/><rect x="20" y="40" width="80" height="16" fill="var(--a)"/><rect x="20" y="56" width="80" height="16" fill="var(--a)" fill-opacity=".8"/><rect x="36" y="72" width="48" height="16" fill="var(--a)" fill-opacity=".6"/><rect x="52" y="88" width="16" height="16" fill="var(--a)" fill-opacity=".4"/></svg>',
+    "cyber": '<svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,18 98,40 98,80 60,102 22,80 22,40" fill="var(--a)" fill-opacity=".22" stroke="var(--a)" stroke-width="4"/><polygon points="60,34 82,47 82,73 60,86 38,73 38,47" fill="none" stroke="#3BC9DB" stroke-width="3"/><circle cx="60" cy="60" r="8" fill="var(--a)"/></svg>'
+  };
+
+  var SUBJECTS = [
+    "一隻戴著小背包的狐狸，在森林裡找到發光的星星",
+    "一個小女孩和她的機器人朋友，在雨後的城市屋頂放風箏",
+    "一隻貓咪廚師，在月光下的小餐車裡做拉麵",
+    "一艘會飛的小鯨魚，載著乘客穿過雲海",
+    "一位小小太空人，在糖果星球上野餐",
+    "一隻小熊在秋天的麵包店門口等第一爐麵包"
+  ];
+
+  var DEFAULT_SUBJECT = SUBJECTS[0];
+  var cur = STYLES[0].id;
+  var $ = function (id) { return document.getElementById(id); };
+  var subjectEl = $("subject");
+  var toastEl = $("toast");
+  var toastTimer = null;
+
+  function subj() {
+    var v = subjectEl.value.trim();
+    return v || DEFAULT_SUBJECT;
+  }
+  function find(id) {
+    for (var i = 0; i < STYLES.length; i++) if (STYLES[i].id === id) return STYLES[i];
+    return null;
+  }
+  function build(s, kind) { return s[kind].replace("{主題}", subj()); }
+
+  /* ===== 示範圖生成 ===== */
+  var DEMO_SUBJECT = "一隻戴著小背包的狐狸，在森林裡找到發光的星星";
+  var OK_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+  var localMap = {};
+
+  function starPts(cx, cy, R, r) {
+    var p = [];
+    for (var i = 0; i < 10; i++) {
+      var a = (-90 + 36 * i) * Math.PI / 180, rr = i % 2 ? r : R;
+      p.push((cx + rr * Math.cos(a)).toFixed(1) + "," + (cy + rr * Math.sin(a)).toFixed(1));
+    }
+    return p.join(" ");
+  }
+
+  function makeDemoSvg(s) {
+    var palettes = {
+      "3d":     { sky1: "#183B7A", sky2: "#6FD6C8", hill: "#258763", fox: "#F26B1D", star: "#FFE066", tag: "電影級 3D 光影質感" },
+      "ghibli": { sky1: "#3B82F6", sky2: "#BAE6FD", hill: "#4ADE80", fox: "#EA580C", star: "#FDE047", tag: "吉卜力藍天白雲手繪風" },
+      "pixar":  { sky1: "#1E3A8A", sky2: "#93C5FD", hill: "#15803D", fox: "#F97316", star: "#FEF08A", tag: "皮克斯電影細膩毛髮光影" },
+      "hand":   { sky1: "#FEF3C7", sky2: "#FDE68A", hill: "#A3E635", fox: "#EA580C", star: "#FACC15", tag: "溫暖鉛筆與賽璐珞手繪" },
+      "anime":  { sky1: "#311042", sky2: "#F472B6", hill: "#3B0764", fox: "#FB923C", star: "#FEF9C3", tag: "日系高光與櫻花光斑氛圍" },
+      "water":  { sky1: "#CCFBF1", sky2: "#FCE7F3", hill: "#86EFAC", fox: "#F97316", star: "#FDE047", tag: "水彩濕染暈開繪本風" },
+      "clay":   { sky1: "#FFEDD5", sky2: "#FED7AA", hill: "#4ADE80", fox: "#EA580C", star: "#FACC15", tag: "手作指紋黏土定格風" },
+      "chibi":  { sky1: "#FCE7F3", sky2: "#F3E8FF", hill: "#A7F3D0", fox: "#FB923C", star: "#FDE047", tag: "二頭身軟萌貼紙風" },
+      "comic":  { sky1: "#991B1B", sky2: "#1E3A8A", hill: "#172554", fox: "#EF4444", star: "#FDE047", tag: "蜘蛛人美漫網點撞色風" },
+      "paper":  { sky1: "#FEF9C3", sky2: "#FDE047", hill: "#16A34A", fox: "#D97706", star: "#FEF08A", tag: "多層彩色卡紙立體剪紙風" },
+      "pixel":  { sky1: "#1E1B4B", sky2: "#4338CA", hill: "#15803D", fox: "#F97316", star: "#FACC15", tag: "16-bit 復古遊戲點陣風" },
+      "cyber":  { sky1: "#090D16", sky2: "#701A75", hill: "#111827", fox: "#EC4899", star: "#22D3EE", tag: "賽博龐克霓虹雨夜科幻風" }
+    };
+    var p = palettes[s.id] || palettes["3d"];
+    var gid = "grad_" + s.id;
+    var svg = '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + s.name + '示意插圖" xmlns="http://www.w3.org/2000/svg">';
+    svg += '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p.sky1 + '"/><stop offset="1" stop-color="' + p.sky2 + '"/></linearGradient></defs>';
+    svg += '<rect width="640" height="360" fill="url(#' + gid + ')"/>';
+    svg += '<circle cx="480" cy="230" r="95" fill="' + p.star + '" opacity="0.25"/>';
+    svg += '<path d="M0 275 Q180 245 340 270 T640 260 L640 360 L0 360 Z" fill="' + p.hill + '"/>';
+    svg += '<g transform="translate(215, 290)">';
+    svg += '<ellipse cx="-55" cy="-15" rx="32" ry="16" fill="' + p.fox + '" transform="rotate(-25 -55 -15)"/>';
+    svg += '<circle cx="-78" cy="-26" r="11" fill="#FFF7ED"/>';
+    svg += '<ellipse cx="0" cy="-28" rx="38" ry="26" fill="' + p.fox + '"/>';
+    svg += '<rect x="-24" y="-62" width="28" height="28" rx="7" fill="#0D9488"/>';
+    svg += '<polygon points="24,-68 28,-96 42,-72" fill="' + p.fox + '"/>';
+    svg += '<polygon points="42,-72 56,-94 60,-68" fill="' + p.fox + '"/>';
+    svg += '<circle cx="42" cy="-54" r="22" fill="' + p.fox + '"/>';
+    svg += '<polygon points="56,-56 80,-48 56,-40" fill="' + p.fox + '"/>';
+    svg += '<circle cx="80" cy="-48" r="4" fill="#1E293B"/>';
+    svg += '<circle cx="48" cy="-57" r="3.5" fill="#1E293B"/>';
+    svg += '<circle cx="49" cy="-58" r="1.3" fill="#FFFFFF"/>';
+    svg += '</g>';
+    svg += '<polygon points="' + starPts(480, 230, 34, 15) + '" fill="' + p.star + '"/>';
+    svg += '<rect x="24" y="298" width="290" height="36" rx="18" fill="rgba(15,23,42,0.55)"/>';
+    svg += '<text x="42" y="321" fill="#FFFFFF" font-family="Noto Sans TC, sans-serif" font-size="14" font-weight="700">' + s.name + ' · ' + p.tag + '</text>';
+    svg += '</svg>';
+    return svg;
+  }
+
+  function setArt(el, id) {
+    var s = find(id);
+    var url = localMap[id] || "";
+    el.textContent = "";
+    if (url) {
+      var img = new Image();
+      img.alt = s.name + "示範圖";
+      img.onerror = function () { el.innerHTML = makeDemoSvg(s); };
+      img.src = url;
+      el.appendChild(img);
+      return true;
+    }
+    el.innerHTML = makeDemoSvg(s);
+    return false;
+  }
+
+  var cmpEl = $("compare");
+  var thumbs = {};
+  STYLES.forEach(function (s) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "thumb";
+    b.dataset.s = s.id;
+    var art = document.createElement("div");
+    art.className = "art";
+    var lb = document.createElement("span");
+    lb.textContent = s.name;
+    b.appendChild(art);
+    b.appendChild(lb);
+    b.addEventListener("click", function () { go(s.id, false); });
+    var cell = document.createElement("div");
+    cell.className = "cell";
+    var mini = document.createElement("button");
+    mini.type = "button";
+    mini.className = "mini";
+    mini.textContent = "上傳預覽";
+    mini.setAttribute("aria-label", "上傳" + s.name + "示範圖");
+    mini.addEventListener("click", function () { uploadTarget = s.id; $("upFile").click(); });
+    cell.appendChild(b);
+    cell.appendChild(mini);
+    cmpEl.appendChild(cell);
+    thumbs[s.id] = { b: b, art: art };
+  });
+
+  $("upNote").textContent = "目前顯示的是風格色彩示意插圖。你可以把在 ChatGPT 生成好的圖片上傳到這裡暫時預覽並排比較（重新整理後會還原）。";
+
+  function refreshThumbs() {
+    STYLES.forEach(function (s) { setArt(thumbs[s.id].art, s.id); });
+  }
+
+  function updateStage() {
+    var custom = setArt($("art"), cur);
+    var s = find(cur);
+    $("badge").textContent = custom ? "本機預覽圖" : "風格示意插圖";
+    $("cap").innerHTML = "";
+    var b = document.createElement("b");
+    b.textContent = s.name + " ";
+    $("cap").appendChild(b);
+    $("cap").appendChild(document.createTextNode("示範主題：" + DEMO_SUBJECT));
+    $("upReset").hidden = !localMap[cur];
+    STYLES.forEach(function (x) { thumbs[x.id].b.classList.toggle("on", x.id === cur); });
+  }
+
+  function refreshAll() { refreshThumbs(); updateStage(); }
+
+  var uploadTarget = null;
+  function handleFile(file, target) {
+    if (!file) return;
+    if (OK_TYPES.indexOf(file.type) < 0) { toast("請選擇 PNG、JPG、WebP 或 GIF 圖片"); return; }
+    var id = target && find(target) ? target : cur;
+    if (localMap[id]) { try { URL.revokeObjectURL(localMap[id]); } catch (e) {} }
+    localMap[id] = URL.createObjectURL(file);
+    refreshAll();
+    toast("已載入" + find(id).name + "本機預覽圖");
+  }
+
+  $("upBtn").addEventListener("click", function () { uploadTarget = cur; $("upFile").click(); });
+  $("upFile").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    handleFile(f, uploadTarget || cur);
+    uploadTarget = null;
+  });
+  $("upReset").addEventListener("click", function () {
+    if (localMap[cur]) { try { URL.revokeObjectURL(localMap[cur]); } catch (e) {} delete localMap[cur]; }
+    refreshAll();
+    toast("已還原為風格示意插圖");
+  });
+
+  var frameEl = $("frame");
+  ["dragenter", "dragover"].forEach(function (ev) {
+    frameEl.addEventListener(ev, function (e) { e.preventDefault(); frameEl.classList.add("drag"); });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    frameEl.addEventListener(ev, function (e) { e.preventDefault(); frameEl.classList.remove("drag"); });
+  });
+  frameEl.addEventListener("drop", function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    handleFile(f, cur);
+  });
+
+  // cards
+  var cardsEl = $("cards");
+  STYLES.forEach(function (s) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "card";
+    b.dataset.id = s.id;
+    b.dataset.s = s.id;
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML = ILL[s.id] + '<span class="nm">' + s.name + '</span><span class="en">' + s.en + "</span>";
+    b.addEventListener("click", function () { go(s.id, true); });
+    cardsEl.appendChild(b);
+  });
+
+  function render(id) {
+    var s = find(id) || STYLES[0];
+    cur = s.id;
+    $("panel").dataset.s = s.id;
+    $("subjectBox").dataset.s = s.id;
+    var cards = cardsEl.querySelectorAll(".card");
+    for (var i = 0; i < cards.length; i++) {
+      var on = cards[i].dataset.id === s.id;
+      cards[i].classList.toggle("on", on);
+      cards[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    $("pIll").innerHTML = ILL[s.id];
+    $("pIll").firstChild.setAttribute("width", "92");
+    $("pEn").textContent = s.en;
+    $("pName").textContent = s.name;
+    $("pTag").textContent = s.tag;
+    $("pDesc").textContent = s.desc;
+    $("pUses").textContent = s.uses;
+    $("pTip").textContent = s.tip;
+    $("pTraits").innerHTML = "";
+    s.traits.forEach(function (t) {
+      var li = document.createElement("li");
+      li.textContent = t;
+      $("pTraits").appendChild(li);
+    });
+    $("pKw").innerHTML = "";
+    s.kw.forEach(function (k) {
+      var sp = document.createElement("span");
+      sp.textContent = k;
+      $("pKw").appendChild(sp);
+    });
+    refreshPrompts();
+    updateStage();
+  }
+
+  function refreshPrompts() {
+    var s = find(cur);
+    $("tImg").textContent = build(s, "img");
+    $("tVid").textContent = build(s, "vid");
+  }
+
+  function go(id, scroll) {
+    if (location.hash.slice(1) !== id) {
+      try { location.hash = id; } catch (e) {}
+    }
+    render(id);
+    if (scroll) {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $("panel").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1800);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, btn, label) {
+    function done() {
+      toast("已複製" + label);
+      if (btn) {
+        var old = btn.textContent;
+        btn.textContent = "已複製";
+        btn.classList.add("done");
+        setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1600);
+      }
+    }
+    function fail() { toast("無法自動複製，請長按提示詞手動複製"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        if (fallbackCopy(text)) done(); else fail();
+      });
+    } else if (fallbackCopy(text)) { done(); } else { fail(); }
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-copy]") : null;
+    if (!b) return;
+    var kind = b.getAttribute("data-copy");
+    var s = find(cur);
+    if (kind === "img") copyText(build(s, "img"), b, "圖片提示詞");
+    else if (kind === "vid") copyText(build(s, "vid"), b, "影片提示詞");
+    else copyText("【圖片生成提示詞】\n" + build(s, "img") + "\n\n【影片生成提示詞】\n" + build(s, "vid"), b, "兩組提示詞");
+  });
+
+  function step(d) {
+    var i = 0;
+    for (var k = 0; k < STYLES.length; k++) if (STYLES[k].id === cur) i = k;
+    go(STYLES[(i + d + STYLES.length) % STYLES.length].id, true);
+  }
+  $("prev").addEventListener("click", function () { step(-1); });
+  $("next").addEventListener("click", function () { step(1); });
+
+  subjectEl.addEventListener("input", refreshPrompts);
+  var ri = 0;
+  $("rand").addEventListener("click", function () {
+    ri = (ri + 1) % SUBJECTS.length;
+    subjectEl.value = SUBJECTS[ri];
+    refreshPrompts();
+  });
+
+  window.addEventListener("hashchange", function () {
+    var id = location.hash.slice(1);
+    if (find(id) && id !== cur) render(id);
+  });
+
+  var start = location.hash.slice(1);
+  render(find(start) ? start : STYLES[0].id);
+  refreshThumbs();
+})();
+</script>
+
+</body>
+</html>
   --ink: #1D1B2E;
   --ink-2: #575470;
   --line: #DEDAEE;
