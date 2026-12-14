@@ -1,0 +1,1058 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>發莉 AI 動畫視覺風格百科</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: 頂部標題與主題輸入 → 六張風格卡片選單 → 下方詳細面板(左:特色介紹 / 右:兩組提示詞) */
+:root {
+  --bg: #F6F5FB;
+  --surface: #FFFFFF;
+  --surface-2: #EFEDF8;
+  --ink: #1D1B2E;
+  --ink-2: #575470;
+  --line: #DEDAEE;
+  --on-a: #FFFFFF;
+  --c-3d: #2F66E8;
+  --c-hand: #D9480F;
+  --c-anime: #D6336C;
+  --c-water: #0B7A75;
+  --c-clay: #B45309;
+  --c-chibi: #7048E8;
+  --font-ui: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-d: "Fredoka", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --a: var(--c-3d);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14121F; --surface: #1F1C30; --surface-2: #2A2640; --ink: #F1EFFA; --ink-2: #B4B0CE; --line: #38334F; --on-a: #14121F;
+    --c-3d: #7CA2FF; --c-hand: #FF9F6E; --c-anime: #FF8DB5; --c-water: #4FD6CB; --c-clay: #FFC24D; --c-chibi: #B197FC;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14121F; --surface: #1F1C30; --surface-2: #2A2640; --ink: #F1EFFA; --ink-2: #B4B0CE; --line: #38334F; --on-a: #14121F;
+  --c-3d: #7CA2FF; --c-hand: #FF9F6E; --c-anime: #FF8DB5; --c-water: #4FD6CB; --c-clay: #FFC24D; --c-chibi: #B197FC;
+  color-scheme: dark;
+}
+[data-s="3d"] { --a: var(--c-3d); }
+[data-s="hand"] { --a: var(--c-hand); }
+[data-s="anime"] { --a: var(--c-anime); }
+[data-s="water"] { --a: var(--c-water); }
+[data-s="clay"] { --a: var(--c-clay); }
+[data-s="chibi"] { --a: var(--c-chibi); }
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.7;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--a); outline-offset: 3px; border-radius: 8px; }
+
+/* header */
+.top { display: flex; flex-direction: column; gap: 18px; }
+.dots { display: flex; gap: 8px; }
+.dots i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+.dots i:nth-child(1) { background: var(--c-3d); }
+.dots i:nth-child(2) { background: var(--c-hand); }
+.dots i:nth-child(3) { background: var(--c-anime); }
+.dots i:nth-child(4) { background: var(--c-water); }
+.dots i:nth-child(5) { background: var(--c-clay); }
+.dots i:nth-child(6) { background: var(--c-chibi); }
+h1 {
+  font-family: var(--font-d);
+  font-weight: 700;
+  font-size: clamp(2rem, 7.2vw, 3.6rem);
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+h1 .hl { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--c-anime) 38%, transparent) 62%); }
+.lead { margin: 0; color: var(--ink-2); max-width: 46em; text-wrap: pretty; }
+
+.subject {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.subject label { font-weight: 700; font-size: 0.95rem; }
+.subject .row { display: flex; gap: 10px; flex-wrap: wrap; }
+.subject input {
+  flex: 1 1 260px;
+  min-width: 0;
+  background: var(--surface-2);
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  padding: 11px 14px;
+}
+.subject input:focus { border-color: var(--a); outline: none; }
+.subject .hint { margin: 0; font-size: 0.85rem; color: var(--ink-2); }
+
+.btn {
+  background: var(--a);
+  color: var(--on-a);
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .15s ease, filter .15s ease;
+  white-space: nowrap;
+}
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn.ghost { background: var(--surface-2); color: var(--ink); }
+.btn.ghost:hover { background: var(--line); filter: none; }
+.btn.done { background: var(--c-water); color: var(--on-a); }
+
+/* cards */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 640px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 980px) { .cards { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  padding: 14px 10px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.card:hover { transform: translateY(-3px); border-color: var(--a); }
+.card.on { border-color: var(--a); background: color-mix(in srgb, var(--a) 14%, var(--surface)); }
+.card svg { width: 68px; height: 68px; }
+.card .nm { font-weight: 700; font-size: 1rem; line-height: 1.3; }
+.card .en { font-family: var(--font-d); font-size: 0.78rem; color: var(--ink-2); line-height: 1.3; }
+
+/* panel */
+.panel { background: var(--surface); border: 2px solid var(--line); border-radius: 26px; overflow: hidden; }
+.p-head {
+  background: color-mix(in srgb, var(--a) 16%, var(--surface));
+  padding: 22px 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.p-head svg { width: 96px; height: 96px; flex: none; }
+.p-head .t { min-width: 0; flex: 1 1 220px; }
+.p-head .en { font-family: var(--font-d); font-weight: 600; color: var(--a); letter-spacing: 0.04em; font-size: 0.95rem; }
+.p-head h2 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.25; }
+.p-head .tag { margin: 4px 0 0; color: var(--ink-2); }
+/* 示範圖展示區 */
+.stage { padding: 20px 20px 0; display: flex; flex-direction: column; gap: 12px; }
+@media (min-width: 880px) { .stage { padding: 28px 28px 0; } }
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--a) 55%, var(--line));
+  background: var(--surface-2);
+}
+.frame.drag { outline: 4px dashed var(--a); outline-offset: -8px; }
+.frame .art { position: absolute; inset: 0; }
+.art, .art svg, .art img { display: block; width: 100%; height: 100%; }
+.art img { object-fit: cover; }
+.badge {
+  position: absolute; left: 12px; top: 12px;
+  background: var(--a); color: var(--on-a);
+  font-weight: 700; font-size: 0.85rem;
+  padding: 3px 12px; border-radius: 999px;
+}
+.stage-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.cap { margin: 0; font-size: 0.95rem; min-width: 0; flex: 1 1 280px; text-wrap: pretty; }
+.stage-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.note { margin: 0; font-size: 0.85rem; color: var(--ink-2); text-wrap: pretty; }
+.cmp-t { margin: 6px 0 0; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+.cmp-t::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--a); display: block; flex: none; }
+.compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-bottom: 6px; }
+@media (min-width: 880px) { .compare { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.thumb {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 6px;
+  cursor: pointer;
+  display: flex; flex-direction: column; gap: 6px;
+  font-size: 0.85rem; font-weight: 700; text-align: center; line-height: 1.3;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.thumb .art { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; }
+.cell { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cell .thumb { flex: 1; }
+.mini {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mini:hover { border-color: var(--a); }
+.thumb:hover { border-color: var(--a); transform: translateY(-2px); }
+.thumb.on { border-color: var(--a); background: color-mix(in srgb, var(--a) 14%, var(--surface)); }
+.p-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 22px 20px 26px; }
+@media (min-width: 880px) { .p-body { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 36px; padding: 28px 28px 32px; } }
+.col { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.sec h3 { margin: 0 0 8px; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+.sec h3::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--a); display: block; flex: none; }
+.sec p { margin: 0; text-wrap: pretty; }
+.traits { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.traits li { background: var(--surface-2); border-radius: 12px; padding: 9px 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span {
+  background: color-mix(in srgb, var(--a) 16%, var(--surface));
+  border: 1.5px solid color-mix(in srgb, var(--a) 45%, transparent);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.9rem;
+}
+.tip {
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--c-clay) 13%, var(--surface));
+  border: 1.5px dashed color-mix(in srgb, var(--c-clay) 55%, transparent);
+  font-size: 0.95rem;
+}
+.tip b { font-family: var(--font-d); }
+
+.pbox { border: 2px solid var(--line); border-radius: 18px; overflow: hidden; }
+.pbox .bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px 10px 16px;
+  background: color-mix(in srgb, var(--a) 12%, var(--surface-2));
+}
+.pbox .bar b { font-size: 1rem; }
+.pbox .bar .btn { padding: 7px 16px; font-size: 0.9rem; }
+.pbox .txt { padding: 14px 16px; font-size: 0.96rem; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.nav { display: flex; justify-content: space-between; gap: 10px; padding: 0 20px 24px; flex-wrap: wrap; }
+@media (min-width: 880px) { .nav { padding: 0 28px 28px; } }
+
+.foot { color: var(--ink-2); font-size: 0.85rem; text-align: center; margin: 0; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 20px);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  z-index: 20;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h1><span class="hl">發莉 AI</span> 動畫視覺風格百科</h1>
+    <p class="lead">六種常見的動畫風格，每一種都附上特色介紹、圖片生成提示詞和影片生成提示詞。輸入你的主題，提示詞會自動換成你的內容，再一鍵複製到任何 AI 圖片或影片工具。</p>
+    <div class="subject" id="subjectBox" data-s="chibi">
+      <label for="subject">你的主題</label>
+      <div class="row">
+        <input id="subject" type="text" maxlength="60" autocomplete="off" value="一隻戴著小背包的狐狸，在森林裡找到發光的星星">
+        <button class="btn ghost" id="rand" type="button">隨機主題</button>
+      </div>
+      <p class="hint">提示詞裡的「主題」會跟著這一格即時更新。</p>
+    </div>
+  </header>
+
+  <nav class="cards" id="cards" aria-label="選擇動畫風格"></nav>
+
+  <section class="panel" id="panel" aria-live="polite">
+    <div class="p-head">
+      <div id="pIll"></div>
+      <div class="t">
+        <div class="en" id="pEn"></div>
+        <h2 id="pName"></h2>
+        <p class="tag" id="pTag"></p>
+      </div>
+    </div>
+    <section class="stage" id="stage" aria-label="示範圖片展示區">
+      <div class="frame" id="frame">
+        <div class="art" id="art"></div>
+        <span class="badge" id="badge"></span>
+      </div>
+      <div class="stage-bar">
+        <p class="cap" id="cap"></p>
+        <div class="stage-actions">
+          <button class="btn" type="button" id="upBtn">上傳示範圖</button>
+          <input type="file" id="upFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+          <button class="btn ghost" type="button" id="upReset" hidden>還原示意圖</button>
+        </div>
+      </div>
+      <p class="note" id="upNote"></p>
+      <h3 class="cmp-t">同一主題，六種風格並排比較</h3>
+      <div class="compare" id="compare"></div>
+    </section>
+    <div class="p-body">
+      <div class="col">
+        <div class="sec"><h3>特色介紹</h3><p id="pDesc"></p></div>
+        <div class="sec"><h3>畫面特徵</h3><ul class="traits" id="pTraits"></ul></div>
+        <div class="sec"><h3>常用關鍵詞</h3><div class="chips" id="pKw"></div></div>
+        <div class="sec"><h3>適合用途</h3><p id="pUses"></p></div>
+        <div class="tip"><b>小技巧　</b><span id="pTip"></span></div>
+      </div>
+      <div class="col">
+        <div class="pbox">
+          <div class="bar"><b>圖片生成提示詞</b><button class="btn" type="button" data-copy="img">一鍵複製</button></div>
+          <div class="txt" id="tImg"></div>
+        </div>
+        <div class="pbox">
+          <div class="bar"><b>影片生成提示詞</b><button class="btn" type="button" data-copy="vid">一鍵複製</button></div>
+          <div class="txt" id="tVid"></div>
+        </div>
+        <div class="actions"><button class="btn ghost" type="button" data-copy="both">複製圖片＋影片兩組提示詞</button></div>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="btn ghost" type="button" id="prev">上一個風格</button>
+      <button class="btn ghost" type="button" id="next">下一個風格</button>
+    </div>
+  </section>
+
+  <p class="foot">發莉 AI 動畫視覺風格百科 · 目前收錄 6 種風格</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var STYLES = [
+    {
+      id: "3d", name: "3D 動畫", en: "3D Animation",
+      tag: "立體、圓潤、有光影的電影質感",
+      desc: "以電腦建模、材質與打光呈現的立體動畫。角色有體積與重量，鏡頭可以自由環繞，光影與材質決定畫面的質感。",
+      traits: ["立體感強，有柔和的體積光與景深", "毛髮、布料、金屬等材質細膩", "鏡頭可推拉環繞，運動自由", "角色造型圓潤，親切好看"],
+      kw: ["全域光照", "次表面散射", "景深", "圓潤造型", "體積光", "高解析度渲染"],
+      uses: "品牌吉祥物、兒童動畫、產品展示動畫、遊戲過場。",
+      tip: "提示詞裡加入材質與光線，例如「柔軟毛絨」「溫暖逆光」，質感會明顯提升。",
+      img: "{主題}，電影級 3D 動畫風格，圓潤可愛的角色造型，柔和的次表面散射皮膚與毛髮質感，體積光與柔焦景深，溫暖的全域光照，豐富的材質細節，飽和而和諧的色彩，高解析度渲染，構圖明亮親切，16:9",
+      vid: "{主題}，3D 動畫短片，鏡頭從低角度緩慢推進後環繞主角，角色表情生動，動作帶有彈性與重量感，毛髮與衣料隨動作自然擺動，背景有輕微視差與飄動的光點，柔和體積光穿過場景，節奏輕快，時長 5 秒，24 fps，流暢連貫，角色外觀全程一致"
+    },
+    {
+      id: "hand", name: "2D 手繪動畫", en: "Hand-drawn 2D",
+      tag: "線條有溫度的傳統手繪",
+      desc: "以手繪逐格完成的經典動畫。線條粗細有變化，動作帶有擠壓與拉伸的彈性，畫面保留紙張與筆觸的溫度，看起來像一張張畫出來的。",
+      traits: ["手繪線條帶輕微抖動", "賽璐珞平塗搭配簡單陰影", "動作誇張，有擠壓與拉伸", "背景常是手繪的水彩底圖"],
+      kw: ["鉛筆線稿", "賽璐珞", "逐格繪製", "紙張質感", "擠壓與拉伸", "輪廓線顫動"],
+      uses: "童書動畫、教學短片、復古風廣告、音樂 MV。",
+      tip: "想要更像手繪，可寫「輪廓線輕微顫動」，並避免「超寫實」「3D 渲染」這類詞。",
+      img: "{主題}，2D 手繪動畫風格，鉛筆線稿帶有手繪的粗細變化與微微抖動，平塗上色加簡單的賽璐珞陰影，紙張質感背景，場景為手繪筆觸，色彩明亮溫暖，經典傳統動畫畫面，清晰的輪廓線",
+      vid: "{主題}，傳統 2D 手繪動畫，逐格繪製的流暢動作，以二拍一的節奏呈現，輪廓線輕微顫動，誇張的擠壓與拉伸，背景為手繪水彩底圖緩慢橫向平移，鏡頭穩定，時長 5 秒，12 fps 的手作感"
+    },
+    {
+      id: "anime", name: "日系動畫", en: "Japanese Anime",
+      tag: "大眼睛、光影閃閃的日系氛圍",
+      desc: "乾淨的線條搭配大而明亮的眼睛，天空、雲層、光斑與花瓣等背景細節豐富。常用速度線、閃光與特寫表現情緒，畫面有強烈的電影感。",
+      traits: ["眼睛大而有神，高光細緻", "賽璐璐上色，兩階陰影", "雲、光線、花瓣等氛圍細節多", "速度線與特寫強化情緒"],
+      kw: ["賽璐璐上色", "眼神高光", "速度線", "櫻花光斑", "電影感構圖", "動畫截圖"],
+      uses: "角色設定圖、音樂 MV、社群短影片、遊戲宣傳。",
+      tip: "指定時間與天氣，例如「黃昏」「雨後」「櫻花季」，日系氣氛會更到位。",
+      img: "{主題}，日系動畫風格，乾淨俐落的線條，大而明亮的眼睛與細緻高光，賽璐璐上色與兩階陰影，天空雲層與光線細節豐富的背景，柔和的粉彩與高飽和對比，櫻花或光斑點綴，電影感構圖，高品質動畫截圖",
+      vid: "{主題}，日系動畫短片，風吹動頭髮與衣角，鏡頭先固定後快速拉近，加入速度線與閃光特效，櫻花花瓣飄過畫面，眼神特寫與高光閃動，背景雲層緩慢流動，配合抒情配樂的節奏，時長 5 秒，24 fps，二拍一動作"
+    },
+    {
+      id: "water", name: "水彩動畫", en: "Watercolor Animation",
+      tag: "顏料暈開的柔和繪本感",
+      desc: "色彩像顏料在濕紙上慢慢暈開，帶有透明疊色、留白與水彩紙的顆粒。整體柔和安靜，像繪本一頁頁翻動。",
+      traits: ["濕染暈開的柔邊與透明疊色", "保留留白，畫面通透", "可見水彩紙紋理與顆粒", "色調淡雅，節奏舒緩"],
+      kw: ["濕染暈開", "透明疊色", "留白", "紙張顆粒", "粉彩色調", "邊緣淡出"],
+      uses: "繪本、療癒短片、旅行紀錄、品牌形象影片。",
+      tip: "多寫「留白」「邊緣淡出」，並避免要求硬邊的銳利輪廓。",
+      img: "{主題}，水彩動畫風格，濕染暈開的色彩邊緣，透明疊色與留白，可見的水彩紙紋理與顆粒，柔和的鉛筆底稿，淡雅的粉彩色調，顏料自然暈散與飛濺的痕跡，繪本插畫般的溫柔氛圍，邊緣自然淡出",
+      vid: "{主題}，水彩動畫短片，色彩像顏料在濕紙上緩緩暈開，筆觸逐步畫出場景，畫面邊緣的水彩不斷流動，紙張紋理固定不動，角色動作輕柔緩慢，淡入淡出的轉場，如繪本翻頁，時長 5 秒，柔和平靜的節奏"
+    },
+    {
+      id: "clay", name: "黏土動畫", en: "Clay Animation",
+      tag: "有指紋的手作定格感",
+      desc: "用黏土捏出角色與微縮場景，再逐格拍攝。表面留有指紋與凹痕，動作帶一點跳動與不完美，那份手作感正是魅力所在。",
+      traits: ["指紋與凹痕讓表面有手感", "霧面黏土，色彩飽和", "微縮場景搭配微距淺景深", "定格動作略帶跳動"],
+      kw: ["黏土質感", "指紋痕跡", "定格動畫", "微縮場景", "微距攝影", "淺景深"],
+      uses: "兒童節目、食品廣告、節慶短片、教學動畫。",
+      tip: "加上「微距攝影」「淺景深」，畫面會像真的拍攝微縮模型。",
+      img: "{主題}，黏土動畫風格，手工捏製的角色，表面有指紋與細微的凹痕，霧面黏土質感，微縮模型般的場景布置，攝影棚柔光與淺景深，色彩飽和的彩色黏土，真實的微距攝影感，可愛而略帶不完美的造型",
+      vid: "{主題}，定格黏土動畫，逐格拍攝的手作感，動作略帶跳動與不完美，表面指紋在光線下微微變化，微縮場景中鏡頭緩慢推軌，角色眨眼與嘴型誇張可愛，攝影棚暖光，時長 5 秒，約 12 fps"
+    },
+    {
+      id: "chibi", name: "Q 版動畫", en: "Chibi Animation",
+      tag: "二頭身的軟萌糖果世界",
+      desc: "角色以二頭身呈現，頭大身小、眼睛圓滾滾，表情簡單又討喜。色彩像糖果一樣明亮，動作 Q 彈有節奏，很適合做成貼圖與吉祥物。",
+      traits: ["二頭身比例，頭大四肢短", "圓潤的等粗線條", "糖果色搭配腮紅", "動作 Q 彈，愛心星星特效多"],
+      kw: ["二頭身", "大圓眼", "糖果色", "貼紙描邊", "萌系", "Q 彈動作"],
+      uses: "LINE 貼圖、吉祥物、社群表情包、兒童內容。",
+      tip: "限定「二頭身」與「白色貼紙描邊」，角色比例會更穩定一致。",
+      img: "{主題}，Q 版動畫風格，二頭身比例，超大的頭與圓圓的大眼睛，短小的四肢，腮紅與簡單可愛的表情，粗細均勻的圓潤線條，明亮糖果色，貼紙般的白色描邊，乾淨的淺色背景，萌系插畫",
+      vid: "{主題}，Q 版動畫短片，角色蹦蹦跳跳，Q 彈的擠壓與拉伸動作，頭部大幅度左右搖晃，眼睛閃閃發光並冒出愛心與星星特效，背景色塊跟著節奏變化，輕快的節奏，可循環播放，時長 4 秒，24 fps"
+    }
+  ];
+
+  var ILL = {
+    "3d": '<svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,22 98,44 60,66 22,44" fill="var(--a)" fill-opacity=".5"/><polygon points="22,44 60,66 60,108 22,86" fill="var(--a)" fill-opacity=".85"/><polygon points="98,44 60,66 60,108 98,86" fill="var(--a)"/><polygon points="98,44 60,66 60,108 98,86" fill="var(--ink)" fill-opacity=".2"/><circle cx="96" cy="24" r="12" fill="var(--a)" fill-opacity=".8"/><circle cx="92" cy="20" r="4" fill="#fff" fill-opacity=".7"/></svg>',
+    "hand": '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 16 C86 14 106 34 104 60 C102 88 80 106 58 104 C32 102 14 82 16 58 C18 34 36 18 62 17" fill="none" stroke="var(--a)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 40 L67 55 L83 57 L71 68 L74 84 L60 76 L46 84 L49 68 L37 57 L53 55 Z" fill="var(--a)" fill-opacity=".35" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg>',
+    "anime": '<svg viewBox="0 0 120 120" aria-hidden="true"><line x1="8" y1="50" x2="26" y2="50" stroke="var(--a)" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><line x1="4" y1="64" x2="24" y2="64" stroke="var(--a)" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><line x1="10" y1="78" x2="26" y2="78" stroke="var(--a)" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><ellipse cx="64" cy="66" rx="38" ry="30" fill="var(--a)" fill-opacity=".22"/><circle cx="64" cy="66" r="24" fill="var(--a)"/><circle cx="64" cy="66" r="11" fill="var(--ink)"/><circle cx="56" cy="56" r="7" fill="#fff"/><circle cx="72" cy="74" r="3.5" fill="#fff"/><path d="M98 12 L102 24 L114 28 L102 32 L98 44 L94 32 L82 28 L94 24 Z" fill="var(--a)"/></svg>',
+    "water": '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="46" cy="52" r="30" fill="var(--c-anime)" fill-opacity=".38" stroke="var(--c-anime)" stroke-opacity=".5" stroke-width="1.5"/><circle cx="78" cy="56" r="28" fill="var(--c-chibi)" fill-opacity=".34" stroke="var(--c-chibi)" stroke-opacity=".5" stroke-width="1.5"/><circle cx="60" cy="80" r="26" fill="var(--a)" fill-opacity=".4" stroke="var(--a)" stroke-opacity=".6" stroke-width="1.5"/><path d="M92 92 C92 100 98 100 98 106 C98 112 86 112 86 106 C86 100 92 100 92 92 Z" fill="var(--a)" fill-opacity=".6"/></svg>',
+    "clay": '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 70 C14 50 30 24 56 26 C80 14 106 34 98 60 C108 84 84 104 60 98 C40 108 18 94 30 70 Z" fill="var(--a)"/><path d="M38 44 C44 38 54 38 58 44 M40 50 C45 45 52 45 55 49" fill="none" stroke="var(--ink)" stroke-opacity=".28" stroke-width="2.5" stroke-linecap="round"/><circle cx="52" cy="64" r="4.5" fill="var(--ink)"/><circle cx="76" cy="64" r="4.5" fill="var(--ink)"/><path d="M56 78 Q64 85 72 78" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="98" r="10" fill="var(--a)" fill-opacity=".7"/></svg>',
+    "chibi": '<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="44" y="92" width="32" height="20" rx="10" fill="var(--a)"/><circle cx="60" cy="52" r="38" fill="#FFD9B8" stroke="var(--ink)" stroke-width="3"/><path d="M22 50 C22 20 98 20 98 50 C84 36 40 36 22 50 Z" fill="var(--a)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><ellipse cx="45" cy="62" rx="5.5" ry="8" fill="var(--ink)"/><ellipse cx="75" cy="62" rx="5.5" ry="8" fill="var(--ink)"/><circle cx="43" cy="59" r="2.2" fill="#fff"/><circle cx="73" cy="59" r="2.2" fill="#fff"/><ellipse cx="33" cy="74" rx="6" ry="4" fill="var(--a)" fill-opacity=".5"/><ellipse cx="87" cy="74" rx="6" ry="4" fill="var(--a)" fill-opacity=".5"/><path d="M55 76 Q60 81 65 76" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/></svg>'
+  };
+
+  var SUBJECTS = [
+    "一隻戴著小背包的狐狸，在森林裡找到發光的星星",
+    "一個小女孩和她的機器人朋友，在雨後的城市屋頂放風箏",
+    "一隻貓咪廚師，在月光下的小餐車裡做拉麵",
+    "一艘會飛的小鯨魚，載著乘客穿過雲海",
+    "一位小小太空人，在糖果星球上野餐",
+    "一隻小熊在秋天的麵包店門口等第一爐麵包"
+  ];
+
+  var DEFAULT_SUBJECT = SUBJECTS[0];
+  var cur = STYLES[0].id;
+  var $ = function (id) { return document.getElementById(id); };
+  var subjectEl = $("subject");
+  var toastEl = $("toast");
+  var toastTimer = null;
+
+  function subj() {
+    var v = subjectEl.value.trim();
+    return v || DEFAULT_SUBJECT;
+  }
+  function find(id) {
+    for (var i = 0; i < STYLES.length; i++) if (STYLES[i].id === id) return STYLES[i];
+    return null;
+  }
+  function build(s, kind) { return s[kind].replace("{主題}", subj()); }
+
+  /* ===== 示範圖展示區 ===== */
+  var DEMO_SUBJECT = "一隻戴著小背包的狐狸，在森林裡找到發光的星星";
+  var OK_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+  var savedMap = {};
+  var localMap = {};
+  var assetsApi = null;
+  var dbApi = null;
+
+  function A(P, fill, w) {
+    var sw = w === undefined ? P.sw : w;
+    var s = ' fill="' + fill + '"';
+    if (P.stroke !== "none") {
+      s += ' stroke="' + (P.stroke === "same" ? fill : P.stroke) + '" stroke-width="' + sw + '" stroke-linejoin="round" stroke-linecap="round"';
+    }
+    return s;
+  }
+  function starPts(cx, cy, R, r) {
+    var p = [];
+    for (var i = 0; i < 10; i++) {
+      var a = (-90 + 36 * i) * Math.PI / 180, rr = i % 2 ? r : R;
+      p.push((cx + rr * Math.cos(a)).toFixed(1) + "," + (cy + rr * Math.sin(a)).toFixed(1));
+    }
+    return p.join(" ");
+  }
+  function spark(x, y, s, fill) {
+    var k = s * 0.22;
+    return '<polygon points="' + [x, y - s, x + k, y - k, x + s, y, x + k, y + k, x, y + s, x - k, y + k, x - s, y, x - k, y - k].join(" ") + '" fill="' + fill + '"/>';
+  }
+  function heart(x, y, s, fill) {
+    return '<path transform="translate(' + x + " " + y + ") scale(" + s + ')" d="M0 .35 C-.9 -.3 -.5 -1 0 -.5 C.5 -1 .9 -.3 0 .35Z" fill="' + fill + '"/>';
+  }
+  function trees(list, c1, c2, tr, P) {
+    var s = "";
+    list.forEach(function (t) {
+      var x = t[0], b = t[1], h = t[2], w = t[3];
+      s += '<rect x="' + (x - w * 0.07) + '" y="' + (b - h * 0.2) + '" width="' + (w * 0.14) + '" height="' + (h * 0.2) + '"' + A(P, tr) + "/>";
+      for (var i = 0; i < 3; i++) {
+        var top = b - h + i * h * 0.24, ww = w * (0.55 + 0.22 * i), th = h * 0.46;
+        s += '<polygon points="' + x + "," + top + " " + (x - ww / 2) + "," + (top + th) + " " + (x + ww / 2) + "," + (top + th) + '"' + A(P, i % 2 ? c2 : c1) + "/>";
+      }
+    });
+    return s;
+  }
+  function lolly(list, c1, c2, tr, P) {
+    var s = "";
+    list.forEach(function (t) {
+      var x = t[0], b = t[1], h = t[2], r = t[3];
+      s += '<rect x="' + (x - 8) + '" y="' + (b - h * 0.55) + '" width="16" height="' + (h * 0.55) + '" rx="7"' + A(P, tr) + "/>";
+      s += '<circle cx="' + x + '" cy="' + (b - h * 0.7) + '" r="' + r + '"' + A(P, c1) + "/>";
+      s += '<circle cx="' + (x - r * 0.6) + '" cy="' + (b - h * 0.58) + '" r="' + (r * 0.65) + '"' + A(P, c2) + "/>";
+      s += '<circle cx="' + (x + r * 0.6) + '" cy="' + (b - h * 0.6) + '" r="' + (r * 0.6) + '"' + A(P, c1) + "/>";
+    });
+    return s;
+  }
+  var BG = [[70, 262, 170, 90], [160, 262, 140, 80], [360, 262, 160, 85], [440, 262, 130, 75], [570, 262, 180, 95]];
+  var MID = [[34, 306, 230, 125], [608, 308, 240, 135]];
+
+  function foxSide(P) {
+    var f = function (c, w) { return A(P, c, w); };
+    var hr = P.hr || 1.4;
+    var s = "";
+    s += '<path d="M-30 -45 C-85 -75 -110 -25 -75 5 C-60 15 -35 5 -28 -10 Z"' + f(P.f) + "/>";
+    s += '<ellipse cx="-88" cy="-4" rx="13" ry="11"' + f(P.cream) + "/>";
+    [-22, -2, 22, 38].forEach(function (x) {
+      s += '<rect x="' + x + '" y="-26" width="11" height="26" rx="5"' + f(P.dark) + "/>";
+    });
+    s += '<ellipse cx="5" cy="-45" rx="44" ry="30"' + f(P.f) + "/>";
+    if (P.shade) {
+      s += '<clipPath id="fbody"><ellipse cx="5" cy="-45" rx="44" ry="30"/></clipPath>';
+      s += '<ellipse clip-path="url(#fbody)" cx="14" cy="-18" rx="52" ry="28" fill="' + P.shade + '" opacity=".5"/>';
+    }
+    s += '<ellipse cx="20" cy="-34" rx="24" ry="14"' + f(P.cream, 0) + "/>";
+    s += '<rect x="-26" y="-88" width="36" height="38" rx="9"' + f(P.pack) + "/>";
+    s += '<rect x="-22" y="-66" width="28" height="14" rx="5"' + f(P.packDk) + "/>";
+    s += '<path d="M-8 -86 Q18 -70 24 -42" fill="none" stroke="' + P.packDk + '" stroke-width="5" stroke-linecap="round"/>';
+    s += '<polygon points="40,-96 42,-128 60,-102"' + f(P.f) + "/>";
+    s += '<polygon points="60,-102 78,-126 82,-96"' + f(P.f) + "/>";
+    s += '<polygon points="46,-102 47,-118 56,-104"' + f(P.dark, 0) + "/>";
+    s += '<polygon points="66,-104 77,-117 78,-102"' + f(P.dark, 0) + "/>";
+    s += '<ellipse cx="58" cy="-80" rx="27" ry="24"' + f(P.f) + "/>";
+    s += '<polygon points="76,-84 108,-72 78,-62"' + f(P.f) + "/>";
+    s += '<ellipse cx="72" cy="-66" rx="18" ry="10"' + f(P.cream, 0) + "/>";
+    s += '<circle cx="108" cy="-72" r="4.5"' + f(P.dark) + "/>";
+    if (P.iris) {
+      s += '<ellipse cx="70" cy="-84" rx="5.5" ry="7.5"' + f(P.dark) + "/>";
+      s += '<ellipse cx="70" cy="-83.5" rx="4" ry="6" fill="' + P.iris + '"/>';
+      s += '<ellipse cx="70" cy="-83" rx="2" ry="3.4" fill="' + P.dark + '"/>';
+      s += '<circle cx="72" cy="-87" r="2.2" fill="#fff"/><circle cx="68" cy="-80" r="1.2" fill="#fff"/>';
+    } else {
+      s += '<circle cx="70" cy="-84" r="4"' + f(P.dark) + "/>";
+      s += '<circle cx="71.5" cy="-85.5" r="' + hr + '" fill="#fff"/>';
+    }
+    if (P.marks) s += P.marks;
+    return s;
+  }
+
+  function foxFront(P) {
+    var f = function (c, w) { return A(P, c, w); };
+    var s = "";
+    s += '<path d="M40 -30 C85 -60 95 -10 60 5 C45 10 35 0 38 -15 Z"' + f(P.f) + "/>";
+    s += '<ellipse cx="76" cy="-4" rx="13" ry="10"' + f(P.cream, 0) + "/>";
+    s += '<rect x="-40" y="-58" width="16" height="44" rx="8"' + f(P.pack) + "/>";
+    s += '<rect x="24" y="-58" width="16" height="44" rx="8"' + f(P.pack) + "/>";
+    s += '<ellipse cx="0" cy="-28" rx="28" ry="30"' + f(P.f) + "/>";
+    s += '<ellipse cx="0" cy="-24" rx="16" ry="20"' + f(P.cream, 0) + "/>";
+    s += '<path d="M-14 -54 L-12 -22 M14 -54 L12 -22" fill="none" stroke="' + P.packDk + '" stroke-width="4" stroke-linecap="round"/>';
+    s += '<ellipse cx="-12" cy="2" rx="11" ry="7"' + f(P.dark) + "/>";
+    s += '<ellipse cx="12" cy="2" rx="11" ry="7"' + f(P.dark) + "/>";
+    s += '<polygon points="-50,-112 -46,-152 -16,-128"' + f(P.f) + "/>";
+    s += '<polygon points="50,-112 46,-152 16,-128"' + f(P.f) + "/>";
+    s += '<polygon points="-44,-118 -42,-140 -26,-126"' + f(P.pink, 0) + "/>";
+    s += '<polygon points="44,-118 42,-140 26,-126"' + f(P.pink, 0) + "/>";
+    s += '<ellipse cx="0" cy="-88" rx="56" ry="48"' + f(P.f) + "/>";
+    s += '<ellipse cx="-30" cy="-70" rx="26" ry="17"' + f(P.cream, 0) + "/>";
+    s += '<ellipse cx="30" cy="-70" rx="26" ry="17"' + f(P.cream, 0) + "/>";
+    s += '<ellipse cx="0" cy="-64" rx="20" ry="12"' + f(P.cream, 0) + "/>";
+    s += '<ellipse cx="-22" cy="-88" rx="9" ry="12"' + f(P.dark, 0) + "/>";
+    s += '<ellipse cx="22" cy="-88" rx="9" ry="12"' + f(P.dark, 0) + "/>";
+    s += '<circle cx="-25" cy="-93" r="4" fill="' + P.hl + '"/><circle cx="-19" cy="-83" r="2" fill="' + P.hl + '"/>';
+    s += '<circle cx="19" cy="-93" r="4" fill="' + P.hl + '"/><circle cx="25" cy="-83" r="2" fill="' + P.hl + '"/>';
+    s += '<ellipse cx="0" cy="-74" rx="5" ry="3.5"' + f(P.dark, 0) + "/>";
+    s += '<path d="M-7 -66 Q-3.5 -61 0 -66 Q3.5 -61 7 -66" fill="none" stroke="' + P.dark + '" stroke-width="2" stroke-linecap="round"/>';
+    s += '<ellipse cx="-42" cy="-72" rx="8" ry="5" fill="' + P.blush + '" opacity=".8"/>';
+    s += '<ellipse cx="42" cy="-72" rx="8" ry="5" fill="' + P.blush + '" opacity=".8"/>';
+    return s;
+  }
+
+  function wrapSvg(inner, label) {
+    return '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + label + '" xmlns="http://www.w3.org/2000/svg">' + inner + "</svg>";
+  }
+  var GROUND = '<path d="M0 285 Q160 268 320 282 T640 276 L640 360 L0 360Z"';
+
+  function sc3d() {
+    var P = { f: "url(#g3f)", cream: "#fff1dc", dark: "#5a2d12", pack: "url(#g3p)", packDk: "#1f7a8c", stroke: "none", sw: 0 };
+    var T = { stroke: "none", sw: 0 };
+    var s = "<defs>"
+      + '<linearGradient id="g3s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2457"/><stop offset=".6" stop-color="#2a6fb0"/><stop offset="1" stop-color="#7fe0cf"/></linearGradient>'
+      + '<radialGradient id="g3f" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffbe80"/><stop offset=".55" stop-color="#f26b1d"/><stop offset="1" stop-color="#a63a08"/></radialGradient>'
+      + '<radialGradient id="g3p" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#6fe3d0"/><stop offset="1" stop-color="#1b8a8a"/></radialGradient>'
+      + '<radialGradient id="g3g"><stop offset="0" stop-color="#fffbd0" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe680" stop-opacity=".45"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></radialGradient>'
+      + '<linearGradient id="g3gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9a6c"/><stop offset="1" stop-color="#0f4636"/></linearGradient>'
+      + '<radialGradient id="g3v" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>'
+      + '<linearGradient id="g3st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff59a"/><stop offset="1" stop-color="#ffb300"/></linearGradient>'
+      + '<filter id="g3b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.5"/></filter>'
+      + '<filter id="g3b2"><feGaussianBlur stdDeviation="6"/></filter>'
+      + "</defs>";
+    s += '<rect width="640" height="360" fill="url(#g3s)"/>';
+    s += '<g opacity=".2" fill="#fff6b0"><polygon points="480,250 380,0 440,0"/><polygon points="480,250 470,0 540,0"/><polygon points="480,250 560,0 620,0"/></g>';
+    s += '<g filter="url(#g3b)">' + trees(BG, "#12507a", "#1a6a8e", "#0c3a52", T) + "</g>";
+    s += GROUND + ' fill="url(#g3gr)"/>';
+    s += trees(MID, "#1b8a6a", "#25a37c", "#0d3b2e", T);
+    s += '<ellipse cx="205" cy="314" rx="115" ry="13" fill="#000" opacity=".4" filter="url(#g3b2)"/>';
+    s += '<g transform="translate(215 312) scale(1.3)">' + foxSide(P)
+      + '<ellipse cx="-12" cy="-62" rx="15" ry="6" fill="#fff" opacity=".3"/><ellipse cx="62" cy="-92" rx="10" ry="4" fill="#fff" opacity=".35"/></g>';
+    s += '<circle cx="480" cy="262" r="130" fill="url(#g3g)"/>';
+    s += '<polygon points="' + starPts(480, 262, 36, 16) + '" fill="url(#g3st)"/>';
+    s += '<polygon points="' + starPts(480, 260, 21, 9) + '" fill="#fffbd0" opacity=".9"/>';
+    [[120, 150], [300, 110], [420, 180], [560, 130], [80, 250], [350, 230]].forEach(function (p) {
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="9" fill="#fff6a8" opacity=".22"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.6" fill="#fffbd0"/>';
+    });
+    s += '<rect width="640" height="360" fill="url(#g3v)"/>';
+    return wrapSvg(s, "3D 動畫風格示意插圖");
+  }
+
+  function scHand() {
+    var ink = "#3a2a1d";
+    var P = { f: "#f58a2d", cream: "#fff3d6", dark: "#4a2a18", pack: "#4fb3a9", packDk: "#2f857d", stroke: ink, sw: 3.5 };
+    var T = { stroke: ink, sw: 3.5 };
+    var s = '<defs><filter id="hw" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></defs>';
+    s += '<rect width="640" height="360" fill="#f4e7c6"/>';
+    for (var i = 0; i < 26; i++) {
+      s += '<circle cx="' + ((i * 97) % 640) + '" cy="' + ((i * 53) % 360) + '" r="1.6" fill="#8a6b3a" opacity=".18"/>';
+    }
+    s += '<g filter="url(#hw)">';
+    s += '<circle cx="86" cy="70" r="26" fill="#ffd84a" stroke="' + ink + '" stroke-width="3.5"/>';
+    s += '<path d="M60 130 q20 -22 44 -4 q22 -16 40 4 q-42 12 -84 0z" fill="#fff" stroke="' + ink + '" stroke-width="3"/>';
+    s += trees(BG, "#6fae4f", "#8fc863", "#9b6b3f", T);
+    s += GROUND + ' fill="#a8d17a" stroke="' + ink + '" stroke-width="3.5"/>';
+    for (var j = 0; j < 20; j++) {
+      s += '<path d="M' + (14 + j * 32) + " " + (318 + (j % 3) * 10) + " l10 -12 M" + (24 + j * 32) + " " + (318 + (j % 3) * 10) + ' l10 -12" stroke="' + ink + '" stroke-width="2" opacity=".35" fill="none" stroke-linecap="round"/>';
+    }
+    s += trees(MID, "#5c9a3f", "#7cb852", "#9b6b3f", T);
+    s += '<g transform="translate(215 312) scale(1.3)">' + foxSide(P) + "</g>";
+    for (var k = 0; k < 8; k++) {
+      var a = k * Math.PI / 4;
+      s += '<path d="M' + (480 + 48 * Math.cos(a)).toFixed(1) + " " + (262 + 48 * Math.sin(a)).toFixed(1) + " L" + (480 + 64 * Math.cos(a)).toFixed(1) + " " + (262 + 64 * Math.sin(a)).toFixed(1) + '" stroke="' + ink + '" stroke-width="3.5" stroke-linecap="round"/>';
+    }
+    s += '<polygon points="' + starPts(480, 262, 38, 17) + '" fill="#ffd84a" stroke="' + ink + '" stroke-width="3.5" stroke-linejoin="round"/>';
+    s += '<polygon points="' + starPts(480, 262, 38, 17) + '" fill="none" stroke="' + ink + '" stroke-width="1" transform="rotate(5 480 262)" opacity=".7"/>';
+    s += "</g>";
+    return wrapSvg(s, "2D 手繪動畫風格示意插圖");
+  }
+
+  function scAnime() {
+    var P = { f: "#ff8a3d", cream: "#fff0e0", dark: "#3a1a2a", pack: "#58d3e0", packDk: "#2a8fb0", stroke: "#2a0f30", sw: 1.6, shade: "#d9531a", iris: "#3de0d0" };
+    var T1 = { stroke: "none", sw: 0 };
+    var T2 = { stroke: "#ff9ec8", sw: 1.2 };
+    var s = "<defs>"
+      + '<linearGradient id="ans" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1650"/><stop offset=".5" stop-color="#7a2f8f"/><stop offset="1" stop-color="#ff8f7a"/></linearGradient>'
+      + '<radialGradient id="ang"><stop offset="0" stop-color="#fff7b0" stop-opacity=".95"/><stop offset=".4" stop-color="#ffb0d8" stop-opacity=".35"/><stop offset="1" stop-color="#ffb0d8" stop-opacity="0"/></radialGradient>'
+      + "</defs>";
+    s += '<rect width="640" height="360" fill="url(#ans)"/>';
+    s += '<ellipse cx="140" cy="200" rx="120" ry="22" fill="#ffd0e8" opacity=".22"/><ellipse cx="520" cy="170" rx="130" ry="20" fill="#ffd0e8" opacity=".22"/><ellipse cx="330" cy="236" rx="150" ry="16" fill="#ffd0e8" opacity=".2"/>';
+    s += spark(70, 60, 9, "#fff") + spark(200, 110, 6, "#fff") + spark(330, 50, 8, "#fff") + spark(560, 60, 10, "#fff") + spark(600, 150, 6, "#fff") + spark(260, 170, 5, "#ffe6f4");
+    s += trees(BG, "#2a1f5e", "#34286f", "#1d1546", T1);
+    s += GROUND + ' fill="#2b2260" stroke="#ff9ec8" stroke-width="1.4"/>';
+    s += trees(MID, "#1a1442", "#241a5a", "#120d33", T2);
+    s += '<circle cx="480" cy="262" r="150" fill="url(#ang)"/>';
+    s += '<g transform="translate(215 312) scale(1.3)">' + foxSide(P) + "</g>";
+    s += '<g stroke="#fff" stroke-linecap="round" fill="none"><path d="M400 262 H560" stroke-width="1.6" opacity=".8"/><path d="M480 182 V342" stroke-width="1.6" opacity=".8"/><path d="M432 214 L528 310 M528 214 L432 310" stroke-width="1" opacity=".5"/><circle cx="480" cy="262" r="54" stroke-width="1.2" opacity=".4"/><circle cx="480" cy="262" r="72" stroke-width=".8" opacity=".3"/></g>';
+    s += '<polygon points="' + starPts(480, 262, 36, 16) + '" fill="#fff6a8" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>';
+    [[60, 60], [150, 140], [300, 40], [420, 120], [560, 90], [600, 200], [110, 230]].forEach(function (p, n) {
+      s += '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="6" ry="3.4" fill="#ffc2dc" transform="rotate(' + (n * 37) + " " + p[0] + " " + p[1] + ')"/>';
+    });
+    s += '<g stroke="#fff" stroke-linecap="round" opacity=".22" stroke-width="1.6"><path d="M560 20 H640 M530 40 H640 M580 300 H640 M600 320 H640"/></g>';
+    return wrapSvg(s, "日系動畫風格示意插圖");
+  }
+
+  function scWater() {
+    var P = { f: "#f4923f", cream: "#fff4e0", dark: "#8a4a22", pack: "#5fc4b5", packDk: "#3e9a90", stroke: "none", sw: 0 };
+    var P2 = { f: "none", cream: "none", dark: "none", pack: "none", packDk: "#6b8f8a", stroke: "#b4561a", sw: 1.1 };
+    var T = { stroke: "none", sw: 0 };
+    var s = "<defs>"
+      + '<filter id="wcF" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/><feGaussianBlur stdDeviation=".9"/></filter>'
+      + '<filter id="wcB" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>'
+      + '<filter id="wg"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  0 0 0 .9 -.35"/></filter>'
+      + "</defs>";
+    s += '<rect width="640" height="360" fill="#fcf8ef"/>';
+    s += '<g filter="url(#wcB)"><circle cx="160" cy="90" r="120" fill="#7fd6cf" opacity=".5"/><circle cx="500" cy="70" r="110" fill="#f7b3c8" opacity=".45"/><circle cx="480" cy="262" r="100" fill="#ffe38a" opacity=".65"/><ellipse cx="300" cy="320" rx="320" ry="60" fill="#b9dfa6" opacity=".6"/></g>';
+    s += '<g filter="url(#wcF)" opacity=".62">' + trees(BG, "#5fb5a5", "#8cc9a0", "#a98b6a", T) + trees(MID, "#4aa597", "#76bd98", "#a98b6a", T) + "</g>";
+    s += '<g filter="url(#wcF)" opacity=".88" transform="translate(215 312) scale(1.3)">' + foxSide(P) + "</g>";
+    s += '<g opacity=".55" transform="translate(217 313) scale(1.3)">' + foxSide(P2) + "</g>";
+    s += '<g filter="url(#wcF)"><polygon points="' + starPts(480, 262, 36, 16) + '" fill="#f7c948" opacity=".88"/></g>';
+    [[110, 190, 4], [150, 230, 2.5], [250, 120, 3], [380, 160, 3.5], [560, 210, 4], [600, 300, 2.5], [60, 310, 3], [420, 60, 2.5]].forEach(function (d, n) {
+      s += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="' + d[2] + '" fill="' + (n % 2 ? "#f08fb0" : "#5fb5a5") + '" opacity=".6"/>';
+    });
+    s += '<rect width="640" height="360" filter="url(#wg)" opacity=".35"/>';
+    return wrapSvg(s, "水彩動畫風格示意插圖");
+  }
+
+  function scClay() {
+    var P = { f: "#ff8f3a", cream: "#ffe9c8", dark: "#7a3b1b", pack: "#4ec3b0", packDk: "#2f9a8a", stroke: "same", sw: 7, hr: 2.2,
+      marks: '<path d="M-10 -62 q6 -8 14 -2 M-8 -56 q5 -6 11 -1 M26 -52 q6 -7 13 -1 M52 -94 q5 -6 11 -1" fill="none" stroke="#b94f12" stroke-opacity=".35" stroke-width="2.2" stroke-linecap="round"/>' };
+    var T = { stroke: "same", sw: 6 };
+    var s = "<defs>"
+      + '<linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7c2"/><stop offset="1" stop-color="#ffcfa0"/></linearGradient>'
+      + '<linearGradient id="cv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a20" stop-opacity=".28"/><stop offset=".2" stop-color="#5a3a20" stop-opacity="0"/><stop offset=".8" stop-color="#5a3a20" stop-opacity="0"/><stop offset="1" stop-color="#5a3a20" stop-opacity=".3"/></linearGradient>'
+      + '<filter id="cs" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="3" dy="5" stdDeviation="3" flood-color="#3a2410" flood-opacity=".35"/></filter>'
+      + '<filter id="cbl"><feGaussianBlur stdDeviation="2.5"/></filter>'
+      + "</defs>";
+    s += '<rect width="640" height="360" fill="url(#cb)"/>';
+    s += '<g filter="url(#cbl)">' + lolly([[70, 262, 150, 40], [160, 262, 130, 34], [360, 262, 140, 38], [440, 262, 120, 32], [570, 262, 150, 40]], "#5fbf86", "#86d47a", "#b07a4a", T) + "</g>";
+    s += '<rect y="272" width="640" height="88" fill="#6dbf94"/><rect y="272" width="640" height="8" fill="#8fd6af"/>';
+    s += '<g filter="url(#cs)">' + lolly([[34, 308, 200, 52], [608, 310, 210, 56]], "#4cb277", "#7bc96f", "#b07a4a", T) + "</g>";
+    s += '<g filter="url(#cs)"><g transform="translate(215 312) scale(1.3)">' + foxSide(P) + "</g></g>";
+    s += '<circle cx="480" cy="262" r="90" fill="#fff3a8" opacity=".5"/>';
+    s += '<g filter="url(#cs)"><polygon points="' + starPts(480, 262, 34, 16) + '" fill="#ffd23f" stroke="#ffd23f" stroke-width="10" stroke-linejoin="round"/></g>';
+    s += '<path d="M466 252 q5 -8 13 -4" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>';
+    [[90, 330, 8], [300, 340, 6], [380, 322, 7], [560, 335, 9]].forEach(function (p) {
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '" fill="#f4c27a" filter="url(#cs)"/>';
+    });
+    s += '<rect width="640" height="360" fill="url(#cv)"/>';
+    return wrapSvg(s, "黏土動畫風格示意插圖");
+  }
+
+  function scChibi() {
+    var P = { f: "#ffa24c", cream: "#fff6ea", dark: "#5b3a3a", pack: "#5fd6b5", packDk: "#3fb494", pink: "#ffb8cf", hl: "#fff", blush: "#ff9cba", stroke: "none", sw: 0 };
+    var O = { f: "#fff", cream: "#fff", dark: "#fff", pack: "#fff", packDk: "#fff", pink: "#fff", hl: "#fff", blush: "#fff", stroke: "#fff", sw: 16 };
+    var s = '<defs><pattern id="cd" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.5" fill="#ffd0e8"/></pattern></defs>';
+    s += '<rect width="640" height="360" fill="#fff1f8"/><rect width="640" height="360" fill="url(#cd)"/>';
+    s += '<path d="M0 290 Q160 272 320 286 T640 280 L640 360 L0 360Z" fill="#c9f0dc"/>';
+    [[60, 270, 60], [150, 280, 44], [400, 276, 50], [580, 272, 64]].forEach(function (t, n) {
+      s += '<rect x="' + (t[0] - 6) + '" y="' + (t[1] - 8) + '" width="12" height="' + (t[2] * 0.7) + '" rx="5" fill="#e8b98a"/>';
+      s += '<circle cx="' + t[0] + '" cy="' + (t[1] - t[2] * 0.4) + '" r="' + (t[2] * 0.6) + '" fill="' + (n % 2 ? "#d5c6ff" : "#a8e6cf") + '"/>';
+    });
+    s += '<g transform="translate(215 318) scale(1.35)">' + foxFront(O) + "</g>";
+    s += '<g transform="translate(215 318) scale(1.35)">' + foxFront(P) + "</g>";
+    s += '<polygon points="' + starPts(480, 230, 50, 23) + '" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/>';
+    s += '<polygon points="' + starPts(480, 230, 50, 23) + '" fill="#ffe066" stroke="#ffe066" stroke-width="6" stroke-linejoin="round"/>';
+    s += '<circle cx="470" cy="232" r="3.6" fill="#5b3a3a"/><circle cx="490" cy="232" r="3.6" fill="#5b3a3a"/><path d="M474 241 Q480 247 486 241" fill="none" stroke="#5b3a3a" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="462" cy="241" rx="5" ry="3" fill="#ff9cba" opacity=".8"/><ellipse cx="498" cy="241" rx="5" ry="3" fill="#ff9cba" opacity=".8"/>';
+    s += heart(400, 150, 22, "#ff8fb8") + heart(560, 120, 18, "#b79cff") + heart(540, 300, 16, "#ff8fb8") + heart(70, 130, 18, "#7fe0c4");
+    s += spark(420, 80, 12, "#ffd23f") + spark(590, 200, 10, "#ffd23f") + spark(60, 60, 9, "#ff8fb8") + spark(330, 130, 8, "#b79cff") + spark(610, 40, 8, "#7fe0c4");
+    return wrapSvg(s, "Q 版動畫風格示意插圖");
+  }
+
+  var BUILD = { "3d": sc3d, hand: scHand, anime: scAnime, water: scWater, clay: scClay, chibi: scChibi };
+  var SCENES = {};
+  function scene(id) {
+    if (!SCENES[id]) SCENES[id] = BUILD[id]();
+    return SCENES[id];
+  }
+
+  function validId(x) { return typeof x === "string" && /^[0-9a-f]{32}$/.test(x); }
+
+  // 在容器中放入自訂圖片（若有），否則放示意插圖；回傳是否為自訂圖
+  function setArt(el, id) {
+    var url = validId(savedMap[id]) ? "/_blob/" + savedMap[id] : (localMap[id] || "");
+    el.textContent = "";
+    if (url) {
+      var img = new Image();
+      img.alt = find(id).name + "示範圖";
+      img.onerror = function () { el.innerHTML = scene(id); };
+      img.src = url;
+      el.appendChild(img);
+      return true;
+    }
+    el.innerHTML = scene(id);
+    return false;
+  }
+
+  var cmpEl = $("compare");
+  var thumbs = {};
+  STYLES.forEach(function (s) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "thumb";
+    b.dataset.s = s.id;
+    var art = document.createElement("div");
+    art.className = "art";
+    var lb = document.createElement("span");
+    lb.textContent = s.name;
+    b.appendChild(art);
+    b.appendChild(lb);
+    b.addEventListener("click", function () { go(s.id, false); });
+    var cell = document.createElement("div");
+    cell.className = "cell";
+    var mini = document.createElement("button");
+    mini.type = "button";
+    mini.className = "mini";
+    mini.textContent = "上傳此風格";
+    mini.setAttribute("aria-label", "上傳" + s.name + "示範圖");
+    mini.addEventListener("click", function () { uploadTarget = s.id; $("upFile").click(); });
+    cell.appendChild(b);
+    cell.appendChild(mini);
+    cmpEl.appendChild(cell);
+    thumbs[s.id] = { b: b, art: art };
+  });
+
+  function canSave() { return !!(assetsApi && dbApi); }
+
+  function refreshNote() {
+    $("upBtn").textContent = canSave() ? "上傳 / 替換示範圖" : "預覽本機圖片";
+    $("upNote").textContent = canSave()
+      ? "目前顯示的是示意插圖，不是 AI 生成成品。上傳你用該風格生成的 16:9 圖片（PNG、JPG、WebP、GIF，20MB 內，也可以直接拖曳到上方圖框），所有開啟此頁的人都會看到。"
+      : "目前顯示的是示意插圖，不是 AI 生成成品。你可以選一張圖片在此瀏覽器暫時預覽，重新整理後會消失；只有頁面編輯者能永久儲存示範圖。";
+  }
+
+  function refreshThumbs() {
+    STYLES.forEach(function (s) { setArt(thumbs[s.id].art, s.id); });
+  }
+
+  function updateStage() {
+    var custom = setArt($("art"), cur);
+    var s = find(cur);
+    $("badge").textContent = custom ? "自訂示範圖" : "示意插圖";
+    $("cap").innerHTML = "";
+    var b = document.createElement("b");
+    b.textContent = s.name + "　";
+    $("cap").appendChild(b);
+    $("cap").appendChild(document.createTextNode("示範主題：" + DEMO_SUBJECT));
+    $("upReset").hidden = !(localMap[cur] || (savedMap[cur] && canSave()));
+    STYLES.forEach(function (x) { thumbs[x.id].b.classList.toggle("on", x.id === cur); });
+  }
+
+  function refreshAll() { refreshThumbs(); updateStage(); }
+
+  function useLocal(id, file) {
+    if (localMap[id]) { try { URL.revokeObjectURL(localMap[id]); } catch (e) {} }
+    localMap[id] = URL.createObjectURL(file);
+    refreshAll();
+    toast("已在此瀏覽器暫時預覽，重新整理後會消失");
+  }
+
+  var uploadTarget = null;
+  function handleFile(file, target) {
+    if (!file) return;
+    if (OK_TYPES.indexOf(file.type) < 0) { toast("請選擇 PNG、JPG、WebP 或 GIF 圖片"); return; }
+    if (file.size > 20 * 1024 * 1024) { toast("圖片超過 20MB，請壓縮後再上傳"); return; }
+    var id = target && find(target) ? target : cur;
+    if (!canSave()) { useLocal(id, file); return; }
+    toast("上傳中…");
+    assetsApi.upload(file).then(function (res) {
+      var old = savedMap[id];
+      return dbApi.doc("demo/" + id).set({ assetId: res.id, name: String(file.name).slice(0, 80) }).then(function () {
+        if (old && old !== res.id) { assetsApi.delete(old).catch(function () {}); }
+        savedMap[id] = res.id;
+        if (localMap[id]) { try { URL.revokeObjectURL(localMap[id]); } catch (e) {} delete localMap[id]; }
+        refreshAll();
+        toast("已儲存" + find(id).name + "示範圖");
+      });
+    }).catch(function () {
+      toast("無法儲存，已改為本機預覽");
+      useLocal(id, file);
+    });
+  }
+
+  function resetArt() {
+    var id = cur;
+    if (localMap[id]) { try { URL.revokeObjectURL(localMap[id]); } catch (e) {} delete localMap[id]; }
+    if (savedMap[id] && canSave()) {
+      var old = savedMap[id];
+      dbApi.doc("demo/" + id).delete().then(function () {
+        delete savedMap[id];
+        assetsApi.delete(old).catch(function () {});
+        refreshAll();
+        toast("已還原為示意插圖");
+      }).catch(function () { toast("還原失敗，請稍後再試"); });
+    } else {
+      refreshAll();
+      toast("已還原為示意插圖");
+    }
+  }
+
+  $("upBtn").addEventListener("click", function () { uploadTarget = cur; $("upFile").click(); });
+  $("upFile").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    handleFile(f, uploadTarget || cur);
+    uploadTarget = null;
+  });
+  $("upReset").addEventListener("click", resetArt);
+  var frameEl = $("frame");
+  ["dragenter", "dragover"].forEach(function (ev) {
+    frameEl.addEventListener(ev, function (e) { e.preventDefault(); frameEl.classList.add("drag"); });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    frameEl.addEventListener(ev, function (e) { e.preventDefault(); frameEl.classList.remove("drag"); });
+  });
+  frameEl.addEventListener("drop", function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    handleFile(f, cur);
+  });
+
+  function initCaps() {
+    if (!(window.claude && window.claude.use)) return;
+    try {
+      window.claude.use("assets").then(function (a) { assetsApi = a; refreshNote(); updateStage(); }).catch(function () {});
+      window.claude.use("db").then(function (d) {
+        if (!d) return;
+        dbApi = d;
+        d.collection("demo").onSnapshot(function (snap) {
+          var m = {};
+          snap.docs.forEach(function (doc) {
+            var x = doc.data();
+            if (x && validId(x.assetId)) m[doc.id] = x.assetId;
+          });
+          savedMap = m;
+          refreshNote();
+          refreshAll();
+        }, function () {});
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  refreshNote();
+
+  // cards
+  var cardsEl = $("cards");
+  STYLES.forEach(function (s) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "card";
+    b.dataset.id = s.id;
+    b.dataset.s = s.id;
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML = ILL[s.id] + '<span class="nm">' + s.name + '</span><span class="en">' + s.en + "</span>";
+    b.addEventListener("click", function () {
+      go(s.id, true);
+    });
+    cardsEl.appendChild(b);
+  });
+
+  function render(id) {
+    var s = find(id) || STYLES[0];
+    cur = s.id;
+    $("panel").dataset.s = s.id;
+    $("subjectBox").dataset.s = s.id;
+    var cards = cardsEl.querySelectorAll(".card");
+    for (var i = 0; i < cards.length; i++) {
+      var on = cards[i].dataset.id === s.id;
+      cards[i].classList.toggle("on", on);
+      cards[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    $("pIll").innerHTML = ILL[s.id];
+    $("pIll").firstChild.setAttribute("width", "96");
+    $("pEn").textContent = s.en;
+    $("pName").textContent = s.name;
+    $("pTag").textContent = s.tag;
+    $("pDesc").textContent = s.desc;
+    $("pUses").textContent = s.uses;
+    $("pTip").textContent = s.tip;
+    $("pTraits").innerHTML = "";
+    s.traits.forEach(function (t) {
+      var li = document.createElement("li");
+      li.textContent = t;
+      $("pTraits").appendChild(li);
+    });
+    $("pKw").innerHTML = "";
+    s.kw.forEach(function (k) {
+      var sp = document.createElement("span");
+      sp.textContent = k;
+      $("pKw").appendChild(sp);
+    });
+    refreshPrompts();
+    updateStage();
+  }
+
+  function refreshPrompts() {
+    var s = find(cur);
+    $("tImg").textContent = build(s, "img");
+    $("tVid").textContent = build(s, "vid");
+  }
+
+  function go(id, scroll) {
+    if (location.hash.slice(1) !== id) {
+      try { location.hash = id; } catch (e) {}
+    }
+    render(id);
+    if (scroll) {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $("panel").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1800);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, btn, label) {
+    function done() {
+      toast("已複製" + label);
+      if (btn) {
+        var old = btn.textContent;
+        btn.textContent = "已複製";
+        btn.classList.add("done");
+        setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1600);
+      }
+    }
+    function fail() { toast("無法自動複製，請長按提示詞手動複製"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        if (fallbackCopy(text)) done(); else fail();
+      });
+    } else if (fallbackCopy(text)) { done(); } else { fail(); }
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-copy]") : null;
+    if (!b) return;
+    var kind = b.getAttribute("data-copy");
+    var s = find(cur);
+    if (kind === "img") copyText(build(s, "img"), b, "圖片提示詞");
+    else if (kind === "vid") copyText(build(s, "vid"), b, "影片提示詞");
+    else copyText("【圖片生成提示詞】\n" + build(s, "img") + "\n\n【影片生成提示詞】\n" + build(s, "vid"), b, "兩組提示詞");
+  });
+
+  function step(d) {
+    var i = 0;
+    for (var k = 0; k < STYLES.length; k++) if (STYLES[k].id === cur) i = k;
+    go(STYLES[(i + d + STYLES.length) % STYLES.length].id, true);
+  }
+  $("prev").addEventListener("click", function () { step(-1); });
+  $("next").addEventListener("click", function () { step(1); });
+
+  subjectEl.addEventListener("input", refreshPrompts);
+  var ri = 0;
+  $("rand").addEventListener("click", function () {
+    ri = (ri + 1) % SUBJECTS.length;
+    subjectEl.value = SUBJECTS[ri];
+    refreshPrompts();
+  });
+
+  window.addEventListener("hashchange", function () {
+    var id = location.hash.slice(1);
+    if (find(id) && id !== cur) render(id);
+  });
+
+  var start = location.hash.slice(1);
+  render(find(start) ? start : STYLES[0].id);
+  refreshThumbs();
+  initCaps();
+})();
+</script>
+
+</body></html>
